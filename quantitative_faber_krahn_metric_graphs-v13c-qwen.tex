@@ -1,0 +1,1998 @@
+\documentclass[11pt,a4paper,reqno,xcolor=dvipsnames]{amsart}
+\usepackage[hmargin=2cm,bmargin=3.2cm,tmargin=3.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgbonum}
+
+\usepackage{enumerate}
+\usepackage{amsmath,amsthm,amssymb,amsfonts,latexsym}
+\usepackage{mathbbol}
+\newcommand\cev[1]{\overleftarrow{#1}}
+\renewcommand\vec[1]{\overrightarrow{#1}}
+\newcommand\veccev[1]{\overset\leftrightarrow{#1}}
+\usepackage{esvect}
+\usepackage{booktabs}
+%\usepackage{faktor}
+\usepackage[colorlinks, linkcolor=blue, filecolor=blue,
+citecolor=olive, urlcolor=purple]{hyperref}
+\usepackage[gen]{eurosym}
+\usepackage[english]{babel}
+\setcounter{secnumdepth}{5}
+\usepackage[normalem]{ulem}
+\usepackage{latexsym}
+\usepackage{orcidlink}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.markings,calc}
+\DeclareMathOperator{\dd}{\mbox{d}\!}
+\DeclareMathOperator{\ddx}{\mbox{dx}}
+\DeclareMathOperator{\ddy}{\mbox{dy}}
+\DeclareMathOperator{\Diam}{diam}
+\DeclareMathOperator{\Tri}{tri}
+\DeclareMathOperator{\mGirth}{girth}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Inr}{inr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\distres}{dist_{res}}
+\DeclareMathOperator{\rhores}{\rho_{res}}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Trace}{Trace}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Real}{Re}
+\renewcommand{\Re}{\Real}
+\DeclareMathOperator{\Imag}{Im}
+\newcommand{\pGH}{\mathrm{pGH}}
+
+\renewcommand{\Im}{\Imag}
+\newcommand\scalemath[2]{\scalebox{#1}{\mbox{\ensuremath{\displaystyle #2}}}}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Pm}{P}
+\DeclareMathOperator{\sign}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diam}{D}
+\newcommand{\parti}{{\mathcal P}}
+\newcommand{\cutset}{\mathcal{C}}
+\newcommand{\colourset}{\mathfrak{T}}
+\newcommand{\energy}[1]{{\mathcal L}_{#1}}
+\newcommand{\denergy}[1]{{\mathcal L^{\mathrm{D}}}_{#1}}
+\newcommand{\nenergy}[1]{{\mathcal L^{\mathrm{\#\mV}}}_{#1}}
+\def\linie{\vrule height 14pt depth 5pt}
+\def\back{\noalign{\vskip 3pt}}
+\newcommand{\e}{\mathrm{e}}
+\def\LGVD{L_{\mG;\mVD}}
+\def\DeltaGVD{\Delta_{\Graph;\mVD}}
+
+\def\A{\mathcal{A}}
+\def\mG{\mathsf{G}}
+\def\mH{\mathsf{H}}
+\def\mV{\mathsf{V}}
+\def\mE{\mathsf{E}}
+\def\mF{\mathsf{F}}
+\def\mK{\mathsf{K}}
+\def\mC{\mathsf{C}}
+\def\Efun{\mathscr{E}}
+\def\mP{\mathsf{P}}
+\def\mN{\mathsf{N}}
+\def\mS{\mathsf{S}}
+\def\mW{\mathsf{W}}
+\def\mT{\mathsf{T}}
+\def\mo{\mathsf{o}}
+\def\mv{\mathsf{v}}
+\def\mw{\mathsf{w}}
+\def\mz{\mathsf{z}}
+\def\me{\mathsf{e}}
+\def\mesour{{\mathsf{e}_{\rm sour}}}
+\def\metarg{{\mathsf{e}_{\rm targ}}}
+\def\mfsour{{\mathsf{f}_{\rm sour}}}
+\def\mftarg{{\mathsf{f}_{\rm targ}}}
+\def\mf{\mathsf{f}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\mVD}{{\mV^{\mathrm D}}}
+\newcommand{\mVDn}{{\mV^{\mathrm D}_n}}
+\newcommand{\LD}{{L_{\mVD}}}
+\newcommand\NeuSet{\mathsf{\#\mV}}
+\newcommand{\noptenergylax}[1]{{{\mathcal L}}^{C}_{#1}}
+\newcommand{\noptenergy}[1]{{\mathcal L}^R_{#1}}
+\newcommand{\Graph}{\mathcal{G}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$ }
+\vcenter{\hbox{$#2#3$ }}\kern-.6\wd0}}
+\def\ddashint{\Xint=}
+\def\dashint{\Xint-}
+\usepackage{aliascnt}
+\theoremstyle{plain}
+\newtheorem{theo}{Theorem}[section]
+\newaliascnt{cor}{theo}
+\newaliascnt{prop}{theo}
+\newaliascnt{lemma}{theo}
+\newaliascnt{conj}{theo}
+\newtheorem{lemma}[lemma]{Lemma}
+\newtheorem{prop}[prop]{Proposition}
+\newtheorem{cor}[cor]{Corollary}
+\newtheorem{conj}[conj]{Conjecture}
+\aliascntresetthe{cor}
+\aliascntresetthe{prop}
+\aliascntresetthe{lemma}
+\aliascntresetthe{conj}
+\providecommand{\theoautorefname}{Theorem}
+\providecommand{\corautorefname}{Corollary}
+\providecommand{\propautorefname}{Proposition}
+\providecommand{\lemmaautorefname}{Lemma}
+%
+\theoremstyle{definition}
+\newaliascnt{defi}{theo}
+\newaliascnt{assum}{theo}
+\newaliascnt{assums}{theo}
+\newaliascnt{prob}{theo}
+\newtheorem{defi}[defi]{Definition}
+\newtheorem{assum}[assum]{Assumption}
+\newtheorem{assums}[assums]{Assumptions}
+\newtheorem{prob}[prob]{Problem}
+\aliascntresetthe{defi}
+\aliascntresetthe{assum}
+\aliascntresetthe{assums}
+\aliascntresetthe{prob}
+\providecommand{\defiautorefname}{Definition}
+\providecommand{\assumautorefname}{Assumption}
+\providecommand{\assumsautorefname}{Assumptions}
+\providecommand{\probautorefname}{Problem}
+\providecommand{\conjautorefname}{Conjecture}
+%
+\theoremstyle{remark}
+\newaliascnt{rems}{theo}
+\newaliascnt{rem}{theo}
+\newaliascnt{exa}{theo}
+\newaliascnt{exs}{theo}
+\newtheorem{rems}[rems]{Remarks}
+\newtheorem{rem}[rem]{Remark}
+\newtheorem{exa}[exa]{Example}
+\newtheorem{exs}[exs]{Examples}
+\aliascntresetthe{rems}
+\aliascntresetthe{rem}
+\aliascntresetthe{exa}
+\aliascntresetthe{exs}
+\providecommand{\remautorefname}{Remark}
+\providecommand{\remsautorefname}{Remarks}
+\providecommand{\exaautorefname}{Example}
+\providecommand{\exsautorefname}{Examples}
+%
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\numberwithin{equation}{section}
+\numberwithin{lemma}{section}
+\title{Quantitative Faber--Krahn estimates on Metric Graphs without selection principle}
+\author{ChatGPT 6.0 Astra, Claude Sonnet 5.5, and Qwen 4.0 Max prompted by Delio Mugnolo
+\orcidlink{0000-0001-9405-0874}}
+\address{Lehrstuhl Analysis, Fakult\"at Mathematik und Informatik, Fern\-Universit\"at in Hagen, D-58084 Hagen, Germany}
+\email{delio.mugnolo@fernuni-hagen.de}
+\date{Revised manuscript --- Version 14 -- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Graph$ be a finite connected metric graph of length $L$,
+with Dirichlet conditions on a nonempty vertex set $\mVD$ and
+natural conditions elsewhere, and let $\rho$ be its inradius
+relative to the Dirichlet set.
+We establish a sharp lower bound for the first eigenvalue
+by comparison with an interval of length $\rho$ carrying
+a terminal point mass of size $L-\rho$.
+The proof combines domination of Green kernels on rooted
+trees with a cutting construction preserving length and
+distance to the Dirichlet set.
+We also obtain the sharp torsional estimate
+$$
+T(\Graph;\mVD)\le\frac{L^3-(L-\rho)^3}{3}.
+$$
+Both bounds remain sharp among singly rooted finite trees
+of maximal degree three.
+The optimal cubic spectral stability constant is
+characterized by an explicit scalar minimization problem.
+Concentrating cores provide bounded-degree sharpness sequences.
+{All of these results are proved, with the same constants, for
+nonnegative $\delta$-couplings at the non-Dirichlet vertices; they
+refine the known Faber--Krahn and Saint-Venant inequalities in that
+setting. The argument is a Green-kernel domination and never passes
+through the Kohler--Jobin inequality, which is therefore not needed
+even though it is available for standard vertex conditions and is
+known to be delicate beyond them. Nonnegativity of the coupling
+strengths is essential: for attractive $\delta$-couplings every one
+of these statements fails.}
+The P\'olya--Szeg\H{o} product has supremum one even among singly
+rooted subcubic trees and, separately, among bridgeless
+graphs.
+Finally, an explicit two-cycle construction shows that the
+classical factor-four improvement for bridgeless graphs
+does not extend to the corresponding proposed
+length--inradius comparison.
+\end{abstract}
+
+\section{Introduction}
+The Faber--Krahn inequality on finite metric graphs asserts
+that an interval with mixed Dirichlet--Neumann conditions
+minimizes the first eigenvalue among connected graphs of
+prescribed length with a nonempty Dirichlet set; see
+Nicaise~\cite{Nicaise}.
+For a graph of length $L$,
+\begin{equation}\label{eq:classical-FK}
+\lambda_1(\Graph;\mVD)\ge\frac{\pi^2}{4L^2}.
+\end{equation}
+Quantitative refinements ask how the spectral deficit
+controls departure from the optimizing interval.
+For Euclidean domains, Brasco, De Philippis, and
+Velichkov~\cite{BDV} established the sharp quadratic
+Faber--Krahn inequality in terms of Fraenkel asymmetry.
+Their argument combines quantitative torsional stability,
+the Kohler--Jobin inequality, and a selection principle.
+For metric graphs, Mugnolo and Pl\"umer established
+Saint-Venant and Kohler--Jobin inequalities, torsional
+surgery principles, and finite-dimensional formulas for
+the torsion function~\cite{MP}.
+The qualitative eigenvalue inequality and its rigidity
+also extend to finite-volume infinite graphs with suitable
+boundary conditions at vertices and ends
+\cite[Theorem~4.2]{DKMPT}.
+Here we consider the normalized inradius deficit
+$$
+\A(\Graph;\mVD)=1-\frac{\Inr(\Graph;\mVD)}{|\Graph|}.
+$$
+After identifying the Dirichlet set, this quantity is
+comparable to a pointed Gromov--Hausdorff distance from
+the interval of equal length.
+Our principal comparison identifies the exact infimum of
+$\lambda_1$ at prescribed length and inradius.
+The comparison object is a weighted interval with a
+terminal mass.
+Its inverse has kernel $\min\{s,t\}$, which dominates
+the Green kernel of a rooted tree.
+A distance-preserving cutting procedure extends the
+comparison to graphs with cycles.
+The variational monotonicity under cutting belongs to
+the standard graph-surgery framework; see
+\cite{Surgery}.
+The resulting cubic stability exponent is optimal.
+Its sharp constant is determined by a scalar minimization,
+rather than solely by the small-asymmetry expansion.
+Concentrating binary-tree cores show that the sharp
+bounds persist among singly rooted subcubic trees.
+This complements the asymptotic sharpness of the
+P\'olya--Szeg\H{o} inequality over unilateral graphs obtained by a
+two-parameter LPS construction in
+\cite[Theorem~4.6]{MugnoloExpanders}.
+
+{Beyond standard conditions, the natural class is that of
+$\delta$-couplings: continuity at every vertex, together with
+\[
+\sum_{\me\sim\mv}\frac{\partial u_\me}{\partial n}(\mv)=\alpha_\mv u(\mv)
+\]
+at each  vertex $\mv\not\in\mVD$. For nonnegative strengths, ground-state
+estimates of Faber--Krahn type were obtained by Karreskog,
+Kurasov and Trygg Kupersmidt by symmetrization and Eulerian-cycle
+techniques~\cite{KKT}, while torsional surgery and Saint-Venant-type
+bounds were developed by \"Ozcan and T\"aufer~\cite{OT}. In
+\autoref{sec:delta} we show that the whole quantitative package
+--- the length--inradius comparison, its strictness, the exact
+envelopes, and the sharp cubic and torsional stability with the
+\emph{same} universal constants --- holds verbatim in this class,
+and refines both of those results, which are exactly its $\rho=L$
+endpoint. Two features of the argument deserve emphasis. First,
+nonnegativity of the strengths is not a technical convenience but a
+genuine dividing line: for attractive couplings the comparison, the
+stability estimates and even the pointwise kernel bound fail
+(\autoref{subsec:attractive}). Second, and in contrast with the
+Euclidean strategy of~\cite{BDV}, the proof never invokes the
+Kohler--Jobin inequality. This matters, because Kohler--Jobin is
+available for standard conditions~\cite[Theorem~5.8]{MP} but is
+known to fail for other vertex conditions; possible
+manifestations of it under $\delta$-couplings are discussed
+in~\cite{OT}. Here it is simply not needed.}
+
+For graphs that become bridgeless after identifying the
+Dirichlet set, the classical length bounds improve by
+a factor four; see \cite{Connectivity,MP}.
+We show that the analogous factor-four modification of
+the length--inradius model is false.
+The obstruction is an effective-resistance increase
+created by asymmetric cycles in series.
+
+\section{Preliminaries}
+\begin{defi}\label{def:graph}
+A finite metric graph has finitely many edges, each
+identified with an interval of positive finite length; we refer to \cite{Mug19} for a formal construction.
+Throughout, $\Graph$ is connected, and $\mVD$ is a nonempty
+subset of its vertex set $\mV$.
+We write
+$$
+L:=|\Graph|:=\sum_{\me\in\mE}\ell_\me,
+\qquad
+\rho:=\Inr(\Graph;\mVD):=\max_{x\in\Graph}d_{\Graph}(x,\mVD),
+$$
+and
+$$
+\A(\Graph;\mVD)=1-\frac{\rho}{L}.
+$$
+\end{defi}
+Let $H^1(\Graph)$ consist of continuous functions whose
+restrictions to the edges belong to $H^1$, and set
+$$
+H^1_0(\Graph;\mVD)=\{u\in H^1(\Graph):u|_{\mVD}=0\}.
+$$
+We work with real functions; the complex formulation is
+equivalent.
+The form
+$$
+\mathcal E_{\Graph}(u,v)=\int_{\Graph}u'v'\,ds,
+\qquad u,v\in H^1_0(\Graph;\mVD),
+$$
+defines the positive Dirichlet--Kirchhoff Laplacian
+$\Delta_{\Graph;\mVD}$, i.e., $\Delta_{\Graph;\mVD}$ acts edgewise by $\Delta_{\Graph;\mVD}u=-u''$.
+Its first eigenvalue is
+\begin{equation}\label{eq:Rayleigh}
+\lambda_1(\Graph;\mVD)=
+\min_{u\in H^1_0(\Graph;\mVD)\setminus\{0\}}
+\frac{\mathcal E_{\Graph}(u,u)}{\|u\|_{L^2(\Graph)}^2}.
+\end{equation}
+The torsion function and torsional rigidity are
+$$
+w_{\Graph;\mVD}=\Delta_{\Graph;\mVD}^{-1}{\mathbf{1}},
+\qquad
+T(\Graph;\mVD)=\int_{\Graph}w_{\Graph;\mVD}\,ds.
+$$
+Thus
+\begin{equation}\label{eq:torsion-var}
+\begin{split}
+T(\Graph;\mVD)
+&=\langle{\mathbf{1}},\Delta_{\Graph;\mVD}^{-1}{\mathbf{1}}\rangle\\
+&=\max_{u\in H^1_0(\Graph;\mVD)}
+\left(2\int_{\Graph}u\,ds-\mathcal E_{\Graph}(u,u)\right)\\
+&=\max_{u\in H^1_0(\Graph;\mVD)\setminus\{0\}}
+\frac{\left(\int_{\Graph}u\,ds\right)^2}
+{\mathcal E_{\Graph}(u,u)}.
+\end{split}
+\end{equation}
+We use the established inequalities
+\begin{equation}\label{eq:MP}
+T(\Graph;\mVD)\le\frac{L^3}{3},
+\qquad
+\lambda_1(\Graph;\mVD)T(\Graph;\mVD)^{2/3}
+\ge\frac{\pi^2}{24^{2/3}},
+\end{equation}
+from \cite[Theorems~4.6 and 5.8]{MP}.
+
+\begin{rem}[Logical role of \eqref{eq:MP}]\label{rem:role-MP}
+{The two inequalities in \eqref{eq:MP} play very different roles
+here, and neither is a structural input. The Saint-Venant inequality
+is in fact an \emph{output}: by \autoref{thm:main} and
+\autoref{lem:model-torsion},
+$T(\Graph;\mVD)\le T_\mu(L,\rho)\le T_\mu(L,L)=L^3/3$.
+The Kohler--Jobin inequality is invoked exactly once in this paper,
+in the proof of \autoref{thm:cubic}, and only to convert the
+sharp constant $C_*$ into the explicit numerical lower bound
+$C_*>\pi^2/6$. Everything else --- the comparison, the envelopes, the
+sharp cubic inequality with the optimal constant, its scalar
+characterization, the upper bound $C_*<\pi^4/24$, strictness and
+exponent optimality --- is Kohler--Jobin-free. See
+\autoref{rem:no-KJ}.}
+\end{rem}
+
+\begin{lemma}[Dirichlet identification]\label{lem:quotient}
+Let $\widehat\Graph=\Graph/\mVD$, let $\mo$ be the identified
+Dirichlet vertex, and let $\pi:\Graph\to\widehat\Graph$ be the
+quotient map.
+Then
+$$
+|\widehat\Graph|=|\Graph|,
+\qquad
+d_{\widehat\Graph}(\pi(x),\mo)=d_{\Graph}(x,\mVD).
+$$
+The Dirichlet--Kirchhoff operators coincide under the
+canonical edgewise identification.
+\end{lemma}
+\begin{proof}
+The edgewise $L^2$-spaces are identical.
+Functions in both form domains vanish at every preimage
+of $\mo$, so the form domains and forms coincide.
+Every path to $\mVD$ projects to a path to $\mo$.
+Conversely, a route to $\mo$, stopped at its first encounter
+with $\mo$, lifts to a route to some member of $\mVD$.
+Taking infima gives the distance identity.
+\end{proof}
+
+\section{The terminal-mass interval}
+\begin{defi}\label{def:model}
+For $0<\rho\le L$, put
+$$
+M=L-\rho,
+\qquad
+\mu_{L,\rho}=dx+M\delta_\rho
+$$
+on $[0,\rho]$, and define
+\begin{equation}\label{eq:Lambda}
+\Lambda(L,\rho)=
+\min_{\substack{u\in H^1(0,\rho)\setminus\{0\}\\u(0)=0}}
+\frac{\displaystyle\int_0^\rho|u'|^2\,dx}
+{\displaystyle\int_0^\rho u^2\,dx+Mu(\rho)^2}.
+\end{equation}
+\end{defi}
+For $M>0$, the ambient Hilbert space is
+$L^2(0,\rho)\oplus\R$, with norm
+$$
+\|(f,\xi)\|^2=\|f\|_2^2+M|\xi|^2.
+$$
+The form domain consists of pairs $(u,u(\rho))$ with
+$u\in H^1(0,\rho)$ and $u(0)=0$.
+It is dense: a boundary layer near $\rho$ permits
+independent approximation of the atomic component.
+The form is closed and coercive by the one-dimensional
+Poincar\'e and trace estimates.
+Its embedding is compact.
+For $M=0$, this is the usual mixed interval form.
+
+\begin{lemma}\label{lem:model}
+The inverse form operator has kernel
+$$
+K_\mu(s,t)=\min\{s,t\}
+$$
+with respect to $\mu_{L,\rho}$.
+Moreover,
+\begin{equation}\label{eq:model-root}
+\Lambda(L,\rho)=k^2,
+\qquad
+\cot(k\rho)=k(L-\rho),
+\qquad
+0<k\rho\le\frac{\pi}{2}.
+\end{equation}
+The root in \eqref{eq:model-root} is unique.
+\end{lemma}
+\begin{proof}
+For $f\in L^2(\mu_{L,\rho})$, define
+$$
+u(s)=\int_{[0,\rho]}\min\{s,t\}f(t)\,d\mu_{L,\rho}(t).
+$$
+Then
+$$
+\int_0^\rho u'v'\,dx
+=
+\int_{[0,\rho]}fv\,d\mu_{L,\rho}
+$$
+for every admissible $v$.
+The eigenvalue equation is
+$$
+-u''=k^2u,\qquad u(0)=0,\qquad
+u'(\rho)=k^2Mu(\rho).
+$$
+Substitution of $u(x)=\sin(kx)$ yields
+\eqref{eq:model-root}.
+Its first root is unique by monotonicity.
+\end{proof}
+
+\begin{lemma}\label{lem:model-torsion}
+The torsion function and rigidity of the weighted
+interval are
+$$
+w_\mu(s)=Ls-\frac{s^2}{2},
+\qquad
+T_\mu(L,\rho)=\frac{L^3-(L-\rho)^3}{3}.
+$$
+\end{lemma}
+\begin{proof}
+Integrating the inverse kernel against ${\mathbf{1}}$ gives
+$w_\mu$.
+A further integration against $\mu_{L,\rho}$ gives
+$$
+T_\mu=
+\int_0^\rho\left(Ls-\frac{s^2}{2}\right)\,ds
++
+M\left(L\rho-\frac{\rho^2}{2}\right),
+$$
+which simplifies to the asserted expression.
+\end{proof}
+
+\begin{lemma}\label{lem:model-elementary}
+For $0<\rho\le L$,
+$$
+\Lambda(L,\rho)\ge\frac1{L\rho}.
+$$
+\end{lemma}
+\begin{proof}
+If $u(0)=0$, then
+$$
+|u(x)|^2\le x\int_0^\rho|u'|^2\,dt.
+$$
+Consequently,
+$$
+\int_0^\rho u^2\,dx+(L-\rho)u(\rho)^2
+\le
+\left(\frac{\rho^2}{2}+(L-\rho)\rho\right)
+\int_0^\rho|u'|^2\,dt
+\le
+L\rho\int_0^\rho|u'|^2\,dt.
+$$
+\end{proof}
+
+\begin{lemma}\label{lem:model-monotone}
+{For fixed $L$, the map $\rho\mapsto\Lambda(L,\rho)$ is
+strictly decreasing and $\rho\mapsto T_\mu(L,\rho)$ is strictly
+increasing on $(0,L]$. In particular}
+\[
+{\Lambda(L,\rho)\ge\Lambda(L,L)=\frac{\pi^2}{4L^2},
+\qquad
+T_\mu(L,\rho)\le T_\mu(L,L)=\frac{L^3}{3},}
+\]
+{with equality if and only if $\rho=L$.}
+\end{lemma}
+\begin{proof}
+{Increasing $\rho$ enlarges the interval and decreases the
+terminal mass $M=L-\rho$; both effects decrease the Rayleigh
+quotient in \eqref{eq:Lambda} for any fixed admissible profile
+rescaled affinely, whence strict monotonicity. Alternatively, in
+\eqref{eq:model-root} the left-hand side increases with $\rho$ at
+fixed $k$ while the right-hand side decreases, so the root decreases.
+The torsion statement is immediate from
+\autoref{lem:model-torsion}.}
+\end{proof}
+
+\section{Green-kernel comparison on trees}
+Let $\Gamma$ be a finite tree with a single Dirichlet
+root $\mo$.
+Write $x\wedge y$ for the last common point of the
+paths from $\mo$ to $x$ and $y$.
+\begin{lemma}\label{lem:tree-kernel}
+The inverse Dirichlet--Kirchhoff Laplacian on $\Gamma$
+has kernel
+$$
+K_\Gamma(x,y)=d_\Gamma(\mo,x\wedge y).
+$$
+\end{lemma}
+\begin{proof}
+Fix $y$ in an edge interior.
+The function $K_\Gamma(\cdot,y)$ has slope one on the
+path from $\mo$ to $y$ and is constant on branches
+leaving that path.
+It vanishes at $\mo$, satisfies Kirchhoff conditions away
+from $y$, and has the derivative jump of a unit source
+at $y$.
+Thus
+$$
+\mathcal E_\Gamma(K_\Gamma(\cdot,y),v)=v(y)
+$$
+for every admissible $v$.
+\end{proof}
+
+Choose a root-to-farthest-point geodesic $P$, of length
+$\rho$, and identify it with $[0,\rho]$.
+Define, up to null sets,
+$$
+\eta(x)=
+\begin{cases}
+d_\Gamma(\mo,x),&x\in P,\\
+\rho,&x\notin P.
+\end{cases}
+$$
+
+\begin{lemma}\label{lem:domination}
+We have
+$$
+\eta_\#(ds)=\mu_{L,\rho},
+$$
+and
+$$
+0\le K_\Gamma(x,y)\le K_\eta(x,y)
+:=\min\{\eta(x),\eta(y)\}.
+$$
+Moreover,
+$$
+\|K_\eta\|_{L^2(\Gamma)\to L^2(\Gamma)}
+=\Lambda(L,\rho)^{-1}.
+$$
+\end{lemma}
+\begin{proof}
+The pushforward identity follows from
+$|P|=\rho$ and $|\Gamma\setminus P|=L-\rho$.
+On $P\times P$, the kernels agree.
+If one point lies on $P$, the common root-path length
+cannot exceed that point's distance from $\mo$.
+Otherwise the common root-path length is at most $\rho$.
+Pullback by $\eta$ defines an isometry
+$$
+U:L^2(\mu_{L,\rho})\to L^2(\Gamma).
+$$
+The operator with kernel $K_\eta$ is $UK_\mu U^*$,
+so its nonzero spectrum and norm agree with those of
+$K_\mu$.
+\end{proof}
+
+\begin{prop}\label{prop:tree-comparison}
+For every finite singly rooted tree,
+$$
+\lambda_1(\Gamma;\{\mo\})\ge\Lambda(L,\rho),
+\qquad
+T(\Gamma;\{\mo\})\le T_\mu(L,\rho).
+$$
+Both inequalities are strict if $\rho<L$.
+\end{prop}
+\begin{proof}
+Let $R_\Gamma$ and $S$ be the operators with kernels
+$K_\Gamma$ and $K_\eta$.
+Nonnegativity of the kernels gives
+$$
+|R_\Gamma f|\le S|f|,
+$$
+hence
+\begin{equation}\label{eq:green-funct-estim}
+\lambda_1(\Gamma;\{\mo\})^{-1}
+=\|R_\Gamma\|\le\|S\|=\Lambda(L,\rho)^{-1}.
+\end{equation}
+Integrating the kernel inequality against
+${\mathbf{1}}\otimes{\mathbf{1}}$ proves the torsion comparison.
+Suppose $\rho<L$.
+There is a positive-length segment outside $P$ whose
+root distances are strictly less than $\rho$.
+On the product of a sufficiently short such segment
+with itself,
+$$
+K_\Gamma(x,y)<\rho=K_\eta(x,y).
+$$
+This proves strictness for torsion.
+For spectral strictness, choose a nonnegative normalized
+top eigenfunction $f$ of $R_\Gamma$.
+If the norms were equal, then
+$$
+\|R_\Gamma\|
+=\langle f,R_\Gamma f\rangle
+\le\langle f,Sf\rangle
+\le\|S\|
+$$
+would force $f$ to be a top eigenfunction of $S$.
+Such an eigenfunction is the pullback of the positive
+weighted-interval ground state and is positive almost
+everywhere.
+The strict kernel inequality then contradicts
+$\langle f,(S-R_\Gamma)f\rangle=0$.
+\end{proof}
+
+\begin{rem}
+The Dirichlet root may have degree greater than one.
+In that case the original tree operator can be reducible,
+and its first eigenfunction need not be positive everywhere.
+The proof only requires a nonnegative ground state;
+strict positivity is obtained from equality for the
+dominating operator.
+\end{rem}
+
+\begin{prop}[Remainder identity]\label{prop:remainder}
+Let $f\ge0$ be an $L^2(\Gamma)$-normalized first
+eigenfunction, let $v$ be the normalized top eigenfunction
+of $S$, and put
+$$
+\alpha=\|S\|,\qquad
+\alpha_2=\sup_{\substack{g\perp v\\\|g\|_2=1}}
+\langle g,Sg\rangle.
+$$
+Then $\alpha_2<\alpha$, and
+\begin{equation*}
+\begin{split}
+\frac1{\Lambda(L,\rho)}-\frac1{\lambda_1(\Gamma;\{\mo\})}
+={}&\alpha-\langle f,Sf\rangle\\
+&+\iint_{\Gamma\times\Gamma}
+(K_\eta-K_\Gamma)(x,y)f(x)f(y)\,dx\,dy.
+\end{split}
+\end{equation*}
+Both terms are nonnegative, and
+$$
+\alpha-\langle f,Sf\rangle
+\ge
+(\alpha-\alpha_2)(1-|\langle f,v\rangle|^2).
+$$
+\end{prop}
+\begin{proof}
+Add and subtract $\langle f,Sf\rangle$.
+The top eigenvalue of $S$ is simple, since it is the
+top eigenvalue of the weighted-interval inverse.
+Compactness gives $\alpha_2<\alpha$.
+Decomposition along $v$ and $v^\perp$ proves the
+last estimate.
+\end{proof}
+
+\section{Distance-preserving cutting}
+\begin{lemma}\label{lem:cutting}
+Let $\Graph$ be a finite graph rooted at $\mo$.
+There exists a rooted tree $\Gamma$, obtained by cutting
+non-tree edges, with
+$$
+|\Gamma|=|\Graph|,
+\qquad
+d_\Gamma(\mo,x)=d_{\Graph}(\mo,x)
+$$
+under the edgewise identification.
+Furthermore,
+$$
+\lambda_1(\Gamma;\{\mo\})\le\lambda_1(\Graph;\{\mo\}),
+\qquad
+T(\Gamma;\{\mo\})\ge T(\Graph;\{\mo\}).
+$$
+\end{lemma}
+\begin{proof}
+Set $r(\mv)=d_{\Graph}(\mo,\mv)$ at vertices.
+Choose a shortest-path spanning tree $\Sigma$, so that
+$d_\Sigma(\mo,\mv)=r(\mv)$ at every original vertex.
+For an edge $\me=\mv\mw$ outside $\Sigma$, of length $\ell$,
+its root-distance function is
+$$
+r(x)=\min\{r(\mv)+x,r(\mw)+\ell-x\}.
+$$
+Cut at
+$$
+x_\me=\frac{r(\mw)+\ell-r(\mv)}2\in[0,\ell].
+$$
+Retain the two pieces as pendants attached to $\mv,\mw$,
+with distinct natural endpoints at the cut.
+For an endpoint cut, detach the corresponding incidence
+and omit a zero-length piece.
+For loops, cut at the midpoint.
+The resulting graph is a tree and has the same total
+length and root distances.
+The original form domain embeds in the cut form domain:
+cutting removes continuity or boundary constraints.
+The Rayleigh principle and \eqref{eq:torsion-var} give
+the two variational inequalities.
+\end{proof}
+
+\begin{theo}[Length--inradius comparison]\label{thm:main}
+For every admissible graph,
+$$
+\boxed{
+\lambda_1(\Graph;\mVD)\ge\Lambda(L,\rho),
+\qquad
+T(\Graph;\mVD)\le\frac{L^3-(L-\rho)^3}{3}.
+}
+$$
+If $\rho<L$, both inequalities are strict.
+If $\rho=L$, the Dirichlet quotient is an interval
+rooted at an endpoint, and both inequalities are equalities.
+\end{theo}
+\begin{proof}
+Apply \autoref{lem:quotient},
+\autoref{lem:cutting}, and
+\autoref{prop:tree-comparison}.
+If $\rho=L$, a root-to-farthest-point geodesic accounts
+for the entire length, so the rooted quotient is an interval.
+\end{proof}
+
+\begin{rem}
+\autoref{thm:main} yields a new proof of both the Faber--Krahn inequality and the Saint-Venant inequality on metric graphs with a Dirichlet condition.
+\end{rem}
+
+\section{Concentrating cores and exact envelopes}
+\begin{defi}
+A sequence of finite connected rooted graphs $(H_n,\mv_n)$
+is a concentrating-core sequence if, with
+$$
+m_n=|H_n|,
+\qquad
+r_n=\max_{x\in H_n}d_{H_n}(\mv_n,x),
+$$
+we have $r_n/m_n\to0$.
+\end{defi}
+For $s>0$, let $sH$ denote uniform scaling of all edge
+lengths by $s$.
+
+\begin{lemma}\label{lem:normalization}
+Fix $0<\rho<L$, put $M=L-\rho$, and let
+$(H_n,\mv_n)$ be a concentrating-core sequence.
+For sufficiently large $n$, define
+$$
+s_n=\frac{M}{m_n-r_n},
+\qquad
+h_n=s_nr_n,
+\qquad
+a_n=\rho-h_n.
+$$
+Attach $s_nH_n$ at the end of a stem of length $a_n$,
+with a Dirichlet condition at the initial endpoint $\mo_n$.
+The resulting graph $\Graph_n$ satisfies
+$$
+|\Graph_n|=L,\qquad
+\Inr(\Graph_n;\{\mo_n\})=\rho,
+$$
+and
+$$
+h_n\to0,\qquad a_n\to\rho,\qquad
+|s_nH_n|=M+h_n\to M.
+$$
+\end{lemma}
+\begin{proof}
+We have
+$$
+h_n=\frac{Mr_n}{m_n-r_n}\to0.
+$$
+Thus $a_n>0$ eventually.
+The radius is $a_n+s_nr_n=\rho$, while
+$$
+|\Graph_n|=a_n+s_nm_n
+=\rho+s_n(m_n-r_n)=L.
+$$
+\end{proof}
+
+\begin{theo}\label{thm:core}
+For the graphs in \autoref{lem:normalization},
+$$
+\lambda_1(\Graph_n;\{\mo_n\})\to\Lambda(L,\rho),
+\qquad
+T(\Graph_n;\{\mo_n\})\to T_\mu(L,\rho).
+$$
+For fixed $L,\rho$, there are constants $C_\lambda,C_T$,
+independent of the core sequence, such that eventually
+$$
+0\le\lambda_1(\Graph_n;\{\mo_n\})-\Lambda(L,\rho)\le C_\lambda h_n,
+$$
+$$
+0\le T_\mu(L,\rho)-T(\Graph_n;\{\mo_n\})\le C_T h_n.
+$$
+\end{theo}
+\begin{proof}
+Let $\phi$ be a weighted-interval ground state and put
+$$
+E=\int_0^\rho|\phi'|^2,\qquad
+I=\int_0^\rho\phi^2,\qquad B=\phi(\rho)^2.
+$$
+Rescale $\phi$ onto the stem and extend it constantly
+over the core.
+The Rayleigh quotient is
+$$
+\frac{(\rho/a_n)E}
+{(a_n/\rho)I+(M+h_n)B}.
+$$
+This is smooth in $h_n$ near zero and equals
+$\Lambda(L,\rho)$ at zero.
+\autoref{thm:main} supplies the opposite inequality.
+For torsion, use $w(t)=Lt-t^2/2$, rescaled onto the
+stem and extended constantly over the core.
+Writing
+$$
+J=\int_0^\rho w,\qquad W=w(\rho),\qquad
+E_w=\int_0^\rho|w'|^2,
+$$
+the torsion variational functional has value
+$$
+2\left(\frac{a_n}{\rho}J+(M+h_n)W\right)
+-\frac{\rho}{a_n}E_w.
+$$
+It is smooth in $h_n$, with value $T_\mu(L,\rho)$
+at zero.
+Apply \autoref{thm:main} again.
+\end{proof}
+
+\begin{theo}[Exact envelopes]\label{thm:envelopes}
+For every $0<\rho\le L$,
+$$
+\inf_{\substack{|\Graph|=L\\\Inr(\Graph;\mVD)=\rho}}
+\lambda_1(\Graph;\mVD)=\Lambda(L,\rho),
+$$
+and
+$$
+\sup_{\substack{|\Graph|=L\\\Inr(\Graph;\mVD)=\rho}}
+T(\Graph;\mVD)=\frac{L^3-(L-\rho)^3}{3}.
+$$
+The same values are obtained on singly rooted finite trees.
+For $\rho<L$, neither value is attained.
+\end{theo}
+\begin{proof}
+The bounds follow from \autoref{thm:main}.
+For $\rho<L$, take $H_n$ to be a star with $n$
+unit edges, rooted at its center.
+Then $m_n=n$, $r_n=1$, and the graphs from
+\autoref{lem:normalization} are brooms.
+Apply \autoref{thm:core}.
+Strictness in \autoref{thm:main} proves nonattainment.
+The mixed interval handles $\rho=L$.
+\end{proof}
+
+\section{Sharp cubic stability}
+\begin{defi}
+For $a,b>0$ and an integer $n\ge1$, the broom
+$B(a,b,n)$ consists of a stem of length $a$, with a
+Dirichlet initial endpoint, and $n$ bristles of length
+$b$ attached at its terminal endpoint.
+The bristle tips are natural.
+\end{defi}
+
+\begin{lemma}\label{lem:broom}
+Let $L=a+nb$ and $s=nb$.
+Then
+$$
+T(B(a,b,n))
+=\frac{L^3-s^3}{3}+\frac{s^3}{3n^2}.
+$$
+Moreover, $\lambda_1(B(a,b,n))=k^2$, where $k$ is
+the unique zero in
+$(0,\min\{\pi/a,\pi/(2b)\})$ of
+$$
+\cot(ka)-n\tan(kb).
+$$
+\end{lemma}
+\begin{proof}
+The torsion derivative on the stem is $L-x$.
+On each bristle it is the distance to the Neumann tip.
+Thus
+$$
+T=\int_0^a(L-x)^2\,dx
++n\int_0^b(b-y)^2\,dy,
+$$
+giving the formula.
+The positive ground state is invariant under permutation
+of the bristles.
+It is proportional to $\sin(kx)$ on the stem and
+to $\cos(k(b-y))$ on each bristle.
+Continuity and Kirchhoff conditions give the equation.
+Positivity gives $ka<\pi$, $kb<\pi/2$, and strict
+monotonicity identifies the unique root.
+\end{proof}
+
+\begin{cor}\label{cor:torsion-stability}
+For every admissible graph,
+$$
+\boxed{
+1-\frac{3T(\Graph;\mVD)}{L^3}\ge\A(\Graph;\mVD)^3.
+}
+$$
+The coefficient one and exponent three are optimal.
+\end{cor}
+\begin{proof}
+The inequality and optimal coefficient follow from
+\autoref{thm:main} and \autoref{thm:envelopes}.
+For the unit-length broom $B(1-\varepsilon,\varepsilon/2,2)$,
+$$
+\A=\frac{\varepsilon}{2},
+\qquad
+T=\frac13-\frac{\varepsilon^3}{4}.
+$$
+No smaller exponent can hold uniformly with positive
+coefficient.
+\end{proof}
+
+Define
+$$
+C_*=
+\inf_{\A(\Graph;\mVD)>0}
+\frac{L^2\lambda_1(\Graph;\mVD)-\pi^2/4}{\A(\Graph;\mVD)^3}.
+$$
+
+\begin{lemma}\label{lem:scalar}
+Put $c=\pi/2$, and for $0<b<c$ set
+$$
+z(b)=c+\tan b-b,\qquad
+a(b)=\frac{\tan b}{z(b)}.
+$$
+Then $a$ is a strictly increasing bijection onto
+$(0,1)$,
+$$
+\Lambda(1,1-a(b))=z(b)^2,
+$$
+and
+$$
+C_*=\inf_{0<b<c}\Phi(b),
+\qquad
+\Phi(b)=\frac{(z(b)^2-c^2)z(b)^3}{\tan^3b}.
+$$
+\end{lemma}
+\begin{proof}
+The identities
+$$
+z(1-a)=c-b,\qquad az=\tan b
+$$
+give $\cot(z(1-a))=az$.
+For $t=\tan b$,
+$$
+a'(b)=\frac{(1+t^2)(c-b)+t}{z(b)^2}>0.
+$$
+The endpoint limits are zero and one.
+The exact envelope and scaling give the formula for $C_*$.
+\end{proof}
+
+\begin{theo}\label{thm:cubic}
+Every admissible graph satisfies
+$$
+\boxed{
+L^2\lambda_1(\Graph;\mVD)-\frac{\pi^2}{4}
+\ge C_*\A(\Graph;\mVD)^3.
+}
+$$
+The optimal constant is
+$$
+C_*=
+\min_{0<b<\pi/2}
+\frac{
+((\pi/2+\tan b-b)^2-\pi^2/4)
+(\pi/2+\tan b-b)^3
+}{\tan^3b},
+$$
+and
+$$
+\frac{\pi^2}{6}<C_*<\frac{\pi^4}{24}.
+$$
+If $\A(\Graph;\mVD)>0$, the inequality is strict.
+The exponent three cannot be decreased.
+\end{theo}
+\begin{proof}
+Using the Taylor expansion of $\tan b$,
+$$
+\Phi(b)=\frac{2c^4}{3}
+\left(1-\frac35b^2+\frac{7}{6c}b^3+O(b^4)\right).
+$$
+Thus $\Phi(b)\to\pi^4/24$ as $b\downarrow0$,
+but lies below this limit for small positive $b$.
+Also $\Phi(b)\to+\infty$ as $b\uparrow\pi/2$.
+Hence the minimum is attained in the interior and its
+upper bound is strict.
+Combining \eqref{eq:MP} with
+Corollary~\ref{cor:torsion-stability} gives
+$$
+L^2\lambda_1-\frac{\pi^2}{4}
+\ge
+\frac{\pi^2}{4}
+\left((1-\A^3)^{-2/3}-1\right).
+$$
+Pass to the exact envelope at a fixed $0<a<1$.
+Since
+$$
+(1-a^3)^{-2/3}-1>\frac23a^3,
+$$
+the lower bound is strict at an interior minimizing
+parameter.
+Strictness for a finite graph of positive asymmetry
+follows from \autoref{thm:main}.
+Finally, for $B(1-\varepsilon,\varepsilon/2,2)$,
+$$
+\cot(k(1-\varepsilon))=2\tan(k\varepsilon/2).
+$$
+Expansion at $k=\pi/2$ gives
+$$
+\lambda_1-\frac{\pi^2}{4}
+=
+\frac{\pi^4}{32}\varepsilon^3+o(\varepsilon^3).
+$$
+Since $\A=\varepsilon/2$, the exponent is optimal.
+\end{proof}
+
+\begin{rem}
+Every minimizing parameter satisfies
+$$
+t^3(5z^2-3c^2)=3(1+t^2)z(z^2-c^2),
+\qquad t=\tan b,\quad z=c+t-b.
+$$
+Indeed,
+$$
+\frac{\Phi'(b)}{\Phi(b)}
+=
+\frac{2zt^2}{z^2-c^2}+\frac{3t^2}{z}
+-\frac{3(1+t^2)}t.
+$$
+Uniqueness of the minimizer and a certified numerical
+evaluation are not asserted here.
+\end{rem}
+
+%=====================================================================
+
+\section{Nonnegative \texorpdfstring{$\delta$}{delta}-couplings}\label{sec:delta}
+
+We now show that every result above holds, with the \emph{same}
+constants, when standard conditions are replaced by repulsive
+$\delta$-couplings. The mechanism is a domination of Green kernels,
+not an isoperimetric rearrangement; this is why the failure of
+Kohler--Jobin beyond standard conditions, cf.~\cite[Section~8.3]{OT}, is irrelevant here.
+
+\begin{defi}[$\delta$-couplings]\label{def:delta}
+Let $\alpha=(\alpha_\mv)_{\mv\in\mV\setminus\mVD}$ be real numbers.
+On the \emph{unchanged} form domain $H^1_0(\Graph;\mVD)$ put
+\[
+\mathcal E_\alpha(u,v)
+=\int_{\Graph}u'v'\,ds
++\sum_{\mv\in\mV\setminus\mVD}\alpha_\mv\,u(\mv)v(\mv),
+\]
+and let $\Delta^\alpha_{\Graph;\mVD}$ be the associated self-adjoint
+operator: it acts as $-u''$ on the edges, imposes Dirichlet conditions
+on $\mVD$, continuity at every vertex, and
+\[
+\sum:{\me\sim\mv}\frac{\partial u_\me}{\partial n}(\mv)=\alpha_\mv\,u(\mv)
+\qquad(\mv\in\mV\setminus\mVD),
+\]
+the derivatives being taken outwards from $\mv$. We write
+$\lambda_1^\alpha(\Graph;\mVD)$, $T^\alpha(\Graph;\mVD)$,
+$w_\alpha$ and $K^\alpha$ for the corresponding ground-state
+eigenvalue, torsional rigidity, torsion function and Green kernel;
+$\alpha=0$ recovers the objects of Section~2. Coupling strengths at
+Dirichlet vertices are irrelevant, since $u$ vanishes there.
+\end{defi}
+
+Throughout this section $\alpha\ge0$ componentwise. Then
+$\mathcal E_\alpha$ is a closed, nonnegative, Markovian form; it is
+positive definite because $\mVD\ne\emptyset$ and $\Graph$ is
+connected, and its resolvent is compact and positivity preserving.
+A repulsive $\delta$ at a degree-one vertex is a Robin condition with
+nonnegative parameter.
+
+\begin{lemma}[Monotonicity and kernel domination]\label{lem:delta-mono}
+If $0\le\alpha\le\beta$ componentwise, then
+\[
+\lambda_1^\alpha(\Graph;\mVD)\le\lambda_1^\beta(\Graph;\mVD),
+\qquad
+T^\alpha(\Graph;\mVD)\ge T^\beta(\Graph;\mVD),
+\]
+and, pointwise on $\Graph\times\Graph$,
+\[
+0\le K^\beta(x,y)\le K^\alpha(x,y).
+\]
+\end{lemma}
+\begin{proof}
+The forms are ordered on a common domain, so the Rayleigh principle
+\eqref{eq:Rayleigh} and the torsional variational principle
+\eqref{eq:torsion-var} give the first two claims. For the kernels,
+resolvent perturbation by the (finite-rank, evaluation) vertex term
+gives
+\[
+K^\beta(x,y)
+=K^\alpha(x,y)
+-\sum_{\mv}(\beta_\mv-\alpha_\mv)\,K^\alpha(x,\mv)\,K^\beta(\mv,y).
+\]
+All kernels are nonnegative by positivity preservation, and
+$\beta-\alpha\ge0$, so the correction is nonnegative.
+\end{proof}
+
+\begin{theo}[Length--inradius comparison for $\delta$-couplings]
+\label{thm:delta-main}
+Let $\Graph$ be admissible and $\alpha\ge0$. Then
+\[
+\boxed{
+\lambda_1^\alpha(\Graph;\mVD)\ge\Lambda(L,\rho),
+\qquad
+T^\alpha(\Graph;\mVD)\le\frac{L^3-(L-\rho)^3}{3}.
+}
+\]
+Both inequalities are strict unless $\rho=L$ and $\alpha=0$; in that
+case $\Graph$ is an interval rooted at an endpoint, up to subdivision,
+and both are equalities.
+\end{theo}
+\begin{proof}
+By \autoref{lem:delta-mono} and \autoref{lem:domination},
+\[
+0\le K^\alpha(x,y)\le K^0(x,y)\le K_\eta(x,y)
+=\min\{\eta(x),\eta(y)\},
+\]
+so the proof of \autoref{prop:tree-comparison} applies
+verbatim after cutting: the dominating operator is unchanged, and
+$\|(\Delta^\alpha_{\Graph;\mVD})^{-1}\|\le\|S\|=\Lambda(L,\rho)^{-1}$,
+while integration of the kernel inequality against ${\mathbf{1}}\otimes{\mathbf{1}}$
+gives the torsion bound. (Alternatively, both follow at once from
+\autoref{thm:main} and \autoref{lem:delta-mono}.)
+
+If $\rho<L$, \autoref{thm:main} is already strict. If $\rho=L$
+and $\alpha\ne0$, then $\Graph$ is a path rooted at an endpoint and
+its ground state $f_\alpha$ is strictly positive off $\mVD$; testing
+the standard Rayleigh quotient with $f_\alpha$ gives
+\[
+\lambda_1^\alpha-\lambda_1^0
+\ \ge\ \frac{\sum_\mv\alpha_\mv|f_\alpha(\mv)|^2}{\|f_\alpha\|_2^2}>0 .
+\]
+For torsion, $T^\alpha\le T^0$ with equality only if the maximizer
+$w_\alpha$ of the $\alpha$-functional satisfies
+$\sum_\mv\alpha_\mv|w_\alpha(\mv)|^2=0$; since $w_\alpha>0$ off
+$\mVD$, this forces $\alpha=0$.
+\end{proof}
+
+\begin{rem}[Relation to the known $\delta$-inequalities]
+\label{rem:delta-refines}
+By \autoref{lem:model-monotone},
+\[
+\Lambda(L,\rho)\ge\frac{\pi^2}{4L^2},
+\qquad
+T_\mu(L,\rho)\le\frac{L^3}{3},
+\]
+with equality exactly at $\rho=L$. Hence
+\autoref{thm:delta-main} contains the Faber--Krahn-type
+ground-state estimate for $\delta$-type vertex conditions
+of~\cite{KKT} and the Saint-Venant-type bound of~\cite{OT}, and
+strictly refines both whenever $\rho<L$: it interpolates between them
+by the inradius. In this sense those two inequalities are the
+$\rho=L$ endpoint of our comparison, rather than inputs to it.
+\end{rem}
+
+\begin{cor}[Sharp stability for $\delta$-couplings]
+\label{cor:delta-stability}
+Let $\alpha\ge0$. Then, with the \emph{same} universal constant $C_*$
+of \autoref{thm:cubic},
+\[
+L^2\lambda_1^\alpha(\Graph;\mVD)-\frac{\pi^2}{4}
+\ \ge\ C_*\,\A(\Graph;\mVD)^3,
+\qquad
+1-\frac{3T^\alpha(\Graph;\mVD)}{L^3}\ \ge\ \A(\Graph;\mVD)^3 .
+\]
+Both are strict if $\A>0$ or $\alpha\ne0$. The exponent three and the
+coefficients are optimal in this class.
+\end{cor}
+\begin{proof}
+The quantities $L,\rho,\A$ do not depend on $\alpha$, so
+\autoref{lem:delta-mono} transports
+\autoref{thm:cubic} and Corollary~\ref{cor:torsion-stability}
+verbatim; strictness is \autoref{thm:delta-main}. Optimality
+holds because $\alpha=0$ is admissible, so the broom sequences of
+Section~7 remain available. No new constant has to be computed.
+\end{proof}
+
+\begin{prop}[Coupling defect]\label{prop:delta-defect}
+Let $f_\alpha$ be an $L^2$-normalized ground state and $w_\alpha$ the
+torsion function of $\Delta^\alpha_{\Graph;\mVD}$. Then
+\[
+\lambda_1^\alpha-\lambda_1^0
+\ \ge\ \frac{\sum_\mv\alpha_\mv|f_\alpha(\mv)|^2}{\|f_\alpha\|_2^2},
+\qquad
+T^0-T^\alpha\ \ge\ \sum_\mv\alpha_\mv|w_\alpha(\mv)|^2 .
+\]
+Consequently the remainder identity of
+\autoref{prop:remainder} splits into a geometric and a
+coupling defect,
+\[
+\frac1{\Lambda(L,\rho)}-\frac1{\lambda_1^\alpha}
+=\Big(\frac1{\Lambda(L,\rho)}-\frac1{\lambda_1^0}\Big)
++\Big(\frac1{\lambda_1^0}-\frac1{\lambda_1^\alpha}\Big),
+\]
+both terms being nonnegative.
+\end{prop}
+\begin{proof}
+The first bound is the standard Rayleigh quotient evaluated at
+$f_\alpha$. For the second, evaluate the standard torsional
+functional at $w_\alpha$ and use
+$2\int w_\alpha-\mathcal E_\alpha(w_\alpha)=T^\alpha$:
+\[
+T^0\ \ge\ 2\int_{\Graph}w_\alpha-\mathcal E_0(w_\alpha)
+=T^\alpha+\sum_\mv\alpha_\mv|w_\alpha(\mv)|^2 .
+\]
+\end{proof}
+
+\begin{rem}[Kohler--Jobin is available, but not needed]\label{rem:no-KJ}
+The Kohler--Jobin inequality holds for standard vertex conditions
+\cite[Theorem~5.8]{MP}, but it is a delicate rearrangement statement:
+it requires one and the same model to be extremal for two different
+variational problems, and it is known to be problematic for vertex
+conditions other than standard and Dirichlet. Possible manifestations
+of it under $\delta$-couplings are investigated in~\cite[Section~8.3]{OT}.
+
+None of this affects the present paper. The chain of implications here
+runs
+\[
+\text{kernel domination}\ \Longrightarrow\
+\text{comparison}\ \Longrightarrow\
+\text{envelopes}\ \Longrightarrow\
+\text{stability},
+\]
+which is the \emph{reverse} of the Euclidean strategy
+of~\cite{BDV}, where quantitative torsional stability and
+Kohler--Jobin are used to \emph{produce} spectral stability. As
+recorded in \autoref{rem:role-MP}, Kohler--Jobin enters exactly
+once, for the explicit numerical bound $C_*>\pi^2/6$; the sharp
+constant itself, its scalar characterization and the upper bound
+$C_*<\pi^4/24$ are independent of it. Since $C_*$ is a universal
+constant computed once in the standard class, the $\delta$-class
+inherits Corollary~\ref{cor:delta-stability} by monotonicity with no
+Kohler--Jobin input whatsoever. Only if one insisted on re-deriving
+$\pi^2/6<C_*$ intrinsically inside the $\delta$-class would a
+substitute be needed; a two-regime estimate on $\Phi$ would do.
+\end{rem}
+
+\subsection{Sharpness, and a terminal-mass--terminal-$\delta$ model}
+\label{subsec:delta-sharp}
+
+If $\alpha=0$ is allowed, the envelopes of \autoref{thm:envelopes}
+are unchanged over the $\delta$-class, but only because extremal
+sequences may let the strengths vanish. Fixing a coupling at the
+concentrating vertex produces a genuinely new model.
+
+\begin{defi}\label{def:delta-model}
+For $0<\rho\le L$ and $\alpha_0\ge0$ let $\Lambda_{\alpha_0}(L,\rho)$
+be the lowest eigenvalue of the form
+\[
+u\mapsto\int_0^\rho|u'|^2\,dx+\alpha_0|u(\rho)|^2,
+\qquad u\in H^1(0,\rho),\ u(0)=0,
+\]
+in $L^2([0,\rho],\mu_{L,\rho})$, and let $T_{\alpha_0}(L,\rho)$ be its
+torsional rigidity.
+\end{defi}
+
+\begin{lemma}\label{lem:delta-model}
+One has $\Lambda_{\alpha_0}(L,\rho)=k^2$, where $k$ is the unique root
+in $(0,\pi/\rho)$ of
+\[
+\cot(k\rho)=k(L-\rho)-\frac{\alpha_0}{k},
+\]
+and the torsion function is $w(s)=C_{\alpha_0}s-\frac{s^2}{2}$ with
+\[
+C_{\alpha_0}=\frac{L+\alpha_0\rho^2/2}{1+\alpha_0\rho},
+\qquad
+T_{\alpha_0}(L,\rho)=\int_0^\rho w\,ds+(L-\rho)w(\rho).
+\]
+Moreover $\Lambda_{\alpha_0}\ge\Lambda$ and
+$T_{\alpha_0}\le T_\mu$, with equality iff $\alpha_0=0$.
+\end{lemma}
+\begin{proof}
+The boundary condition at $\rho$ is
+$u'(\rho)+\alpha_0u(\rho)=k^2(L-\rho)u(\rho)$; substituting
+$u=\sin(kx)$ gives the secular equation. On $(0,\pi/\rho)$ the
+left-hand side decreases from $+\infty$ to $-\infty$ while the
+right-hand side increases, giving existence and uniqueness. For
+torsion, $-w''=1$, $w(0)=0$ and
+$w'(\rho)+\alpha_0w(\rho)=L-\rho$ determine $C_{\alpha_0}$. The
+monotonicity in $\alpha_0$ is form monotonicity as in
+\autoref{lem:delta-mono}.
+\end{proof}
+
+\begin{prop}[Brooms with a coupling at the junction]
+\label{prop:delta-broom}
+Equip $B(a,b,n)$ with a $\delta$-coupling of strength $\alpha_0\ge0$
+at the junction and standard conditions at the bristle tips. Then
+$\lambda_1=k^2$, where $k$ is the first root of
+\[
+\cot(ka)=n\tan(kb)-\frac{\alpha_0}{k},
+\]
+and, along the normalization of \autoref{lem:normalization}
+(so $a_n\to\rho$, $nb_n\to L-\rho$),
+\[
+\lambda_1\to\Lambda_{\alpha_0}(L,\rho),
+\qquad
+T\to T_{\alpha_0}(L,\rho).
+\]
+\end{prop}
+\begin{proof}
+The ground state is $\sin(kx)$ on the stem and proportional to
+$\cos(k(b-y))$ on each bristle. Continuity and the coupling condition
+at the junction give
+$-k\cos(ka)+nk\tan(kb)\sin(ka)=\alpha_0\sin(ka)$, i.e.\ the stated
+equation. Since $n\tan(kb_n)\to k(L-\rho)$ locally uniformly, the
+first roots converge to those of \autoref{lem:delta-model}. For
+torsion, the junction condition reads
+$w'(a)=nb-\alpha_0w(a)$, whence
+$w(x)=Cx-x^2/2$ with $C(1+\alpha_0a)=a+nb+\alpha_0a^2/2$; along the
+normalization $C\to C_{\alpha_0}$, while the bristles contribute
+$nb\,w(a)+O(nb_n^2)\to(L-\rho)w(\rho)$.
+\end{proof}
+
+\begin{rem}[Uniformly positive couplings obstruct concentration]
+\label{rem:delta-obstruct}
+\autoref{prop:delta-broom} places the coupling only at the
+junction. If instead $\alpha_\mv\ge\alpha_0>0$ at \emph{every}
+non-Dirichlet vertex, the mechanism breaks down: on a broom the $n$
+tips carry values comparable to the junction value, so by
+\autoref{prop:delta-defect} the coupling energy is of order
+$n\alpha_0|f(\mathrm{junction})|^2$ while
+$\|f\|_2^2\asymp L|f(\mathrm{junction})|^2$, and
+$\lambda_1\to\infty$ as $n\to\infty$. In that class the number of
+vertices enters the problem, and the envelope is no longer
+$\Lambda_{\alpha_0}$; determining it appears to be open. In
+particular the deficit $L^2\lambda_1-\pi^2/4$ then does not vanish as
+$\A\to0$, so $C_*$ is not optimal there, although
+Corollary~\ref{cor:delta-stability} remains valid.
+\end{rem}
+
+\subsection{Attractive couplings: everything fails}\label{subsec:attractive}
+
+Nonnegativity is not merely a technical assumption.
+
+\begin{prop}\label{prop:delta-negative}
+Let $\Graph=[0,L]$ with $\mVD=\{0\}$ and a single $\delta$-coupling of
+strength $\alpha<0$ at $L$, and assume $1+\alpha L>0$, so that the
+form is positive definite. Then $\rho=L$, $\A=0$, and
+\[
+\lambda_1^\alpha<\frac{\pi^2}{4L^2}=\Lambda(L,L),
+\qquad
+T^\alpha>\frac{L^3}{3}=T_\mu(L,L),
+\qquad
+K^\alpha(L,L)=\frac{L}{1+\alpha L}>L=d_{\Graph}(L,\mVD).
+\]
+Hence the Faber--Krahn inequality, the length--inradius comparison,
+the cubic stability estimate and the pointwise kernel bound all fail.
+\end{prop}
+\begin{proof}
+Here $\cot(kL)=-\alpha/k>0$, so $kL<\pi/2$ and the eigenvalue bound
+fails. By \autoref{lem:delta-model} (with $\rho=L$, $M=0$),
+$C_\alpha-L=\frac{-\alpha L^2/2}{1+\alpha L}>0$, so
+$T^\alpha=C_\alpha L^2/2-L^3/6>L^3/3$. Finally, solving
+$-u''=\delta_L$ with $u=cx$ gives $c+\alpha cL=1$, so
+$K^\alpha(L,L)=cL=L/(1+\alpha L)$. Structurally, the maximum principle
+breaks: at a positive maximum a vertex with $\alpha<0$ permits
+$\sum_\me u_\me'(\mv)=\alpha u(\mv)<0$.
+\end{proof}
+
+\begin{rem}
+For signed strengths the torsional picture is subtler than a mere
+failure: writing $I_+$ and $I_-$ for the sums of the positive and of
+the magnitudes of the negative strengths, a finite universal
+Saint-Venant supremum at fixed total length $L$ holds precisely when
+$I_-<I_+/(1+LI_+)$, and it is attained by an interval carrying $I_+$
+and $-I_-$ at opposite endpoints \cite{Ozcan26}. This confirms that
+$\alpha\ge0$ is the natural regime for the present comparison.
+\end{rem}
+
+\begin{rem}[Further extensions]\label{rem:delta-further}
+The proof uses only three ingredients: the form domain consists of
+\emph{continuous} functions vanishing on $\mVD$; the resolvent is
+positivity preserving; and it is dominated by the standard one.
+Consequently the same statements hold for nonnegative edge or measure
+potentials, and --- via the diamagnetic inequality
+$|(\Delta_a)^{-1}f|\le\Delta_0^{-1}|f|$ --- for magnetic Laplacians,
+for which one gets $\lambda_1^a\ge\Lambda(L,\rho)$ and
+$|T^a|\le T_\mu(L,\rho)$. They also extend to infinite graphs of
+finite total length with Dirichlet conditions at the ends. They break
+down structurally for conditions that destroy continuity, such as
+$\delta'$-couplings or anti-Kirchhoff conditions, since then
+$d_{\Graph}(x,\mVD)$ no longer controls point values.
+\end{rem}
+
+%=====================================================================
+
+\section{Metric interpretation}
+\begin{defi}
+For pointed compact metric spaces, set
+$$
+d_{\pGH}((X,\mo),(Y,\mathsf{p}))
+=
+\inf_{Z,\iota,\jmath}
+\max\{
+d_H^Z(\iota(X),\jmath(Y)),
+d_Z(\iota(\mo),\jmath(\mathsf{p}))
+\},
+$$
+where the infimum is over isometric embeddings into a
+common metric space.
+\end{defi}
+
+\begin{prop}\label{prop:pGH}
+For a rooted graph of length $L$ and rooted radius
+$\rho$,
+$$
+\frac{L-\rho}{2}
+\le d_{\pGH}((\Graph,\mo),([0,L],0))
+\le L-\rho.
+$$
+\end{prop}
+\begin{proof}
+Rooted radii differ by at most twice the pointed distance,
+giving the lower bound.
+Choose a root-to-farthest-point geodesic $P$ of length
+$\rho$.
+A shortest route from any point to its first encounter
+with $P$ uses only length outside $P$, so every point
+lies within distance $L-\rho$ of $P$.
+Attach a segment of length $L-\rho$ at the far endpoint
+of $P$.
+The resulting copy of $[0,L]$ and $\Graph$ have identical
+roots and Hausdorff distance at most $L-\rho$.
+\end{proof}
+
+\begin{cor}
+For the Dirichlet quotient $(\widehat\Graph,\mo)$,
+$$
+\frac12\A(\Graph;\mVD)
+\le
+\frac{d_{\pGH}((\widehat\Graph,\mo),([0,L],0))}{L}
+\le\A(\Graph;\mVD).
+$$
+In particular,
+$$
+L^2\lambda_1(\Graph;\mVD)-\frac{\pi^2}{4}
+\ge
+C_*
+\left(
+\frac{d_{\pGH}((\widehat\Graph,\mo),([0,L],0))}{L}
+\right)^3.
+$$
+{The same holds with $\lambda_1^\alpha$ in place of $\lambda_1$
+whenever $\alpha\ge0$, by Corollary~\ref{cor:delta-stability}.}
+\end{cor}
+
+\section{Bounded-degree sharpness}
+\begin{cor}\label{cor:subcubic}
+Let $\mathcal T_3$ be the class of finite trees of maximal degree at most three with a single Dirichlet leaf.
+For every $0<\rho\le L$,
+$$
+\inf_{\substack{(\Gamma,\mo)\in\mathcal T_3\\
+|\Gamma|=L,\ \Inr(\Gamma;\{\mo\})=\rho}}
+\lambda_1(\Gamma;\{\mo\})=\Lambda(L,\rho),
+$$
+and
+$$
+\sup_{\substack{(\Gamma,\mo)\in\mathcal T_3\\
+|\Gamma|=L,\ \Inr(\Gamma;\{\mo\})=\rho}}
+T(\Gamma;\{\mo\})=\frac{L^3-(L-\rho)^3}{3}.
+$$
+The optimal cubic constant restricted to $\mathcal T_3$
+is also $C_*$.
+\end{cor}
+\begin{proof}
+For $\rho=L$, use the mixed interval.
+Otherwise, choose as cores complete rooted binary trees
+of depth $j$, with unit edge lengths.
+Then
+$$
+m_j=2^{j+1}-2,\qquad r_j=j,
+$$
+so $r_j/m_j\to0$.
+The root has degree two before attachment and degree three
+after attachment of the stem.
+Apply \autoref{thm:core}.
+For the cubic constant, fix an asymmetry attaining the
+scalar minimum in \autoref{thm:cubic} and apply the
+same approximation at that fixed length and inradius.
+\end{proof}
+
+\begin{rem}
+The sharpness sequences have unbounded numbers of edges
+and leaves.
+Thus bounded degree and tree topology do not improve
+the constants, but the result does not settle problems
+with bounded combinatorial complexity.
+\end{rem}
+
+\begin{rem}\label{rem:robustness}
+The terminal-mass mechanism is not an artefact of leaves,
+bridges or long thin hairs. It also occurs for cores that are
+equilateral, leafless, of uniformly bounded degree and possess a
+uniform spectral gap: for fixed-degree Ramanujan cores the boundary
+response at the attachment vertex equilibrates at scale $N^{-1}$,
+faster than the geometry collapses. This is developed in
+\cite{MugnoloExpanders}. Near-minimizers of
+\autoref{thm:main} may therefore be combinatorially far from
+brooms.
+\end{rem}
+
+\section{The P\'olya--Szeg\H{o} product on subcubic trees}
+The strict inequality
+$$
+\lambda_1(\Graph;\mVD)T(\Graph;\mVD)<|\Graph|
+$$
+was proved in \cite[Proposition~5.1]{MP}.
+Its constant is sharp even over unilateral graphs, as
+shown by expander methods in
+\cite{MugnoloExpanders}.
+
+\begin{cor}\label{cor:PS}
+For the class $\mathcal T_3$,
+$$
+\sup_{(\Gamma,\mo)\in\mathcal T_3}
+\frac{\lambda_1(\Gamma;\{\mo\})T(\Gamma;\{\mo\})}{|\Gamma|}
+=1.
+$$
+\end{cor}
+\begin{proof}
+The upper bound is P\'olya--Szeg\H{o}.
+For fixed $L$ and $0<\rho<L$, the common subcubic
+approximation gives a limiting product
+$$
+\frac{\Lambda(L,\rho)T_\mu(L,\rho)}L.
+$$
+Set $\theta=\sqrt{\Lambda(L,\rho)}\,\rho$.
+Then
+$$
+\theta\tan\theta=\frac{\rho}{L-\rho}.
+$$
+As $\rho\downarrow0$,
+$$
+\Lambda(L,\rho)\sim\frac1{L\rho},
+\qquad
+T_\mu(L,\rho)\sim L^2\rho.
+$$
+The limiting product tends to one.
+\end{proof}
+
+\begin{rem}
+The approximations are taken first at fixed $\rho$;
+no uniform estimate as $\rho\downarrow0$ is required.
+The subcubic trees have nonuniform edge lengths, unlike
+the unilateral graphs in \cite{MugnoloExpanders}.
+\end{rem}
+
+\section{Bridgeless graphs: flower limits and an obstruction}
+\begin{defi}
+A connected metric graph is bridgeless if removing a
+single edge-interior point never disconnects it.
+We say that $(\Graph;\mVD)$ is bridgeless after Dirichlet
+identification if $\Graph/\mVD$ is bridgeless.
+Articulation vertices are permitted.
+\end{defi}
+In this class the classical estimates improve to
+$$
+\lambda_1(\Graph;\mVD)\ge\frac{\pi^2}{L^2},
+\qquad
+T(\Graph;\mVD)\le\frac{L^3}{12};
+$$
+see \cite{Connectivity} and
+\cite[Theorem~4.6]{MP}.
+{By \autoref{lem:delta-mono} both persist for
+$\alpha\ge0$.}
+
+\begin{lemma}\label{lem:half-radius}
+If $\Graph/\mVD$ is bridgeless, then $\rho\le L/2$.
+\end{lemma}
+\begin{proof}
+Work in the Dirichlet quotient and choose $x$ with
+$d(\mo,x)=\rho$.
+After subdivision, the edge version of Menger's theorem
+provides two edge-disjoint paths from $\mo$ to $x$.
+Each has length at least $\rho$, and their total length
+is at most $L$.
+\end{proof}
+
+For $0<\rho\le L/2$, define
+$$
+\Lambda_2(L,\rho)=\Lambda(L/2,\rho),
+\qquad
+T_2(L,\rho)=\frac{L^3-(L-2\rho)^3}{12}
+=2T_\mu(L/2,\rho).
+$$
+These are the values of a symmetric two-path model with
+a terminal mass.
+They are not universal length--inradius envelopes.
+
+\subsection{Flower approximation}
+\begin{defi}
+For $a,b>0$ and $n\ge1$, let $F(a,b,n)$ consist
+of two parallel edges of length $a$ from $\mo$ to $\mathsf{p}$,
+and $n$ loops of length $b$ attached at $\mathsf{p}$.
+The Dirichlet set is $\{\mo\}$.
+\end{defi}
+The graph is bridgeless, has length $L=2a+nb$, and
+inradius $a+b/2$.
+
+\begin{lemma}\label{lem:flower}
+With $s=nb$,
+$$
+T(F(a,b,n))
+=
+\frac{L^3-s^3}{12}+\frac{s^3}{12n^2}.
+$$
+Its first eigenvalue is $k^2$, where $k$ is the
+unique zero in
+$(0,\min\{\pi/a,\pi/b\})$ of
+$$
+\cot(ka)-n\tan(kb/2).
+$$
+\end{lemma}
+\begin{proof}
+Symmetry gives
+$$
+w'(x)=L/2-x
+$$
+on either root-to-$\mathsf{p}$ edge and
+$$
+w'(y)=b/2-y
+$$
+on each loop parametrized from $\mathsf{p}$.
+Hence
+$$
+T=
+2\int_0^a(L/2-x)^2\,dx
++n\int_0^b(b/2-y)^2\,dy,
+$$
+which gives the formula.
+The positive ground state is proportional to
+$\sin(kx)$ on the two arcs and to
+$\cos(k(y-b/2))$ on each loop.
+Continuity and Kirchhoff conditions yield the equation.
+Positivity gives $ka<\pi$, $kb<\pi$; monotonicity
+gives uniqueness.
+\end{proof}
+
+\begin{prop}[Flower approximation]\label{prop:flower-limit}
+Fix $0<\rho<L/2$.
+For sufficiently large $n$, put
+$$
+b_n=\frac{L-2\rho}{n-1},
+\qquad
+a_n=\rho-\frac{b_n}{2},
+\qquad
+F_n=F(a_n,b_n,n).
+$$
+Then $F_n$ is bridgeless,
+$$
+|F_n|=L,\qquad \Inr(F_n;\{\mo\})=\rho,
+$$
+and
+$$
+\lambda_1(F_n;\{\mo\})\to\Lambda_2(L,\rho),
+\qquad
+T(F_n;\{\mo\})\to T_2(L,\rho).
+$$
+\end{prop}
+\begin{proof}
+The geometric identities are immediate.
+Since $nb_n\to L-2\rho$, the torsion formula converges
+to $T_2$.
+The secular equation converges locally uniformly near
+its first limiting root to
+$$
+\cot(k\rho)=k(L/2-\rho).
+$$
+Strict monotonicity and \autoref{lem:flower} identify
+the convergent first roots.
+\end{proof}
+
+\begin{cor}\label{cor:PS-bridgeless}
+Among graphs bridgeless after Dirichlet identification,
+$$
+\sup\frac{\lambda_1(\Graph;\mVD)T(\Graph;\mVD)}{|\Graph|}=1.
+$$
+\end{cor}
+\begin{proof}
+Use P\'olya--Szeg\H{o} for the upper bound.
+For fixed $L,\rho$, \autoref{prop:flower-limit}
+gives the limiting product
+$$
+\frac{\Lambda(L/2,\rho)\,2T_\mu(L/2,\rho)}L.
+$$
+With $L'=L/2$, this is
+$\Lambda(L',\rho)T_\mu(L',\rho)/L'$, which tends to one
+as $\rho\downarrow0$.
+\end{proof}
+
+\subsection{Failure of the factor-four length--inradius comparison}
+\begin{theo}[Bridgeless counterexample]
+\label{thm:counterexample}
+There exists a finite connected bridgeless metric graph
+with a single Dirichlet vertex such that
+$$
+\lambda_1(\Graph;\mVD)
+<
+\Lambda\left(\frac{|\Graph|}{2},\Inr(\Graph;\mVD)\right)
+$$
+and
+$$
+T(\Graph;\mVD)>
+\frac{|\Graph|^3-(|\Graph|-2\Inr(\Graph;\mVD))^3}{12}.
+$$
+\end{theo}
+\begin{proof}
+Take vertices $\mo,\mathsf{p},\mathsf{q}$, two parallel edges from $\mo$
+to $\mathsf{p}$ of lengths $1/2$ and $3/2$, and two
+parallel edges from $\mathsf{p}$ to $\mathsf{q}$, both of length one.
+Attach $500$ loops of length $1/5$ at $\mathsf{q}$.
+Impose a Dirichlet condition at $\mo$.
+Every edge belongs to a cycle, so the graph is bridgeless.
+Its length is
+$$
+L=2+2+500/5=104.
+$$
+The maximum root distance on the first cycle is one.
+On the second cycle it is $3/2$, attained at $\mathsf{q}$.
+The attached loops add a maximal distance $1/10$.
+Thus
+$$
+\rho=\frac85.
+$$
+Let $h$ be affine on the four connecting edges, constant
+one on all loops, and satisfy
+$$
+h(\mo)=0,\qquad h(\mathsf{p})=\frac37,\qquad h(\mathsf{q})=1.
+$$
+Its energy is
+\begin{equation*}
+\begin{split}
+\mathcal E_{\Graph}(h,h)
+&=
+\left(\frac37\right)^2
+\left(2+\frac23\right)
++
+\left(\frac47\right)^2(1+1)\\
+&=\frac87.
+\end{split}
+\end{equation*}
+The loops have total length $100$.
+Hence
+$$
+\int_{\Graph}h^2\,ds\ge100,
+\qquad
+\int_{\Graph}h\,ds\ge100.
+$$
+The Rayleigh principle gives
+$$
+\lambda_1(\Graph;\{\mo\})\le\frac{8/7}{100}=\frac2{175}.
+$$
+By \autoref{lem:model-elementary},
+$$
+\Lambda(L/2,\rho)
+\ge\frac{2}{L\rho}
+=\frac5{416}.
+$$
+Since $2/175<5/416$, the spectral inequality fails.
+The P\'olya quotient gives
+$$
+T(\Graph;\{\mo\})
+\ge\frac{100^2}{8/7}=8750.
+$$
+On the other hand,
+$$
+T_2(104,8/5)
+=
+\frac{104^3-(104-16/5)^3}{12}
+=
+\frac{3145984}{375}
+<8750.
+$$
+This proves the torsional failure.
+\end{proof}
+
+\begin{rem}[Resistance mechanism]\label{rem:resistance}
+The effective resistance between $\mo$ and $\mathsf{q}$ in the
+counterexample is
+$$
+R(\mo,\mathsf{q})
+=
+\left(\frac12\parallel\frac32\right)
++(1\parallel1)
+=
+\frac38+\frac12=\frac78.
+$$
+Before the terminal loops are attached, the rooted radius
+is $3/2$, and
+$$
+R(\mo,\mathsf{q})>\frac12\cdot\frac32.
+$$
+More generally, let a first cycle have length $2a$,
+with $\mathsf{p}$ at root distance $s<a$, and attach at $\mathsf{p}$
+a second cycle of length $2b$, with $\mathsf{q}$ antipodal
+to $\mathsf{p}$.
+If $s+b\ge a$, then
+$$
+\rho_{\mathrm{skel}}=s+b,
+$$
+but
+$$
+R(\mo,\mathsf{q})=\frac{s(2a-s)}{2a}+\frac b2,
+$$
+so
+$$
+R(\mo,\mathsf{q})-\frac{\rho_{\mathrm{skel}}}{2}
+=
+\frac{s(a-s)}{2a}>0.
+$$
+A large concentrating mass at $\mathsf{q}$ exposes this discrepancy.
+Thus absence of bridges does not impose the resistance
+bound implicit in the symmetric terminal-mass model.
+\end{rem}
+
+\begin{rem}
+The flower approximation proves that
+$$
+\inf\lambda_1\le\Lambda_2(L,\rho),
+\qquad
+\sup T\ge T_2(L,\rho)
+$$
+within the bridgeless class.
+\autoref{thm:counterexample} shows that these need
+not be equalities.
+The unconditional bounds remain
+$$
+\lambda_1(\Graph;\mVD)\ge
+\max\left\{\Lambda(L,\rho),\frac{\pi^2}{L^2}\right\},
+$$
+and
+$$
+T(\Graph;\mVD)\le
+\min\left\{T_\mu(L,\rho),\frac{L^3}{12}\right\}.
+$$
+\end{rem}
+
+\section{Concluding remarks}
+The unrestricted length--inradius envelopes are realized
+in the limit by a terminal mass.
+Concentrating binary-tree cores show that neither bounded
+degree nor the absence of cycles excludes this mechanism.
+Fixed-degree expander cores provide a leafless, equilateral
+family of concentrating cores with a uniform spectral gap; the
+associated attachment estimates are developed in
+\cite{MugnoloExpanders}.
+The scalar characterization of the sharp cubic constant
+leaves open uniqueness of its minimizing parameter and a
+certified numerical evaluation.
+Another question is to convert the Green-kernel remainder
+into a geometric classification of near-minimizers.
+For bridgeless graphs, the exact fixed-length,
+fixed-inradius envelopes remain undetermined.
+The explicit counterexample shows that a factor-four
+modification of the unrestricted model is insufficient.
+A successful comparison must accommodate resistance
+effects of asymmetric cycles, or impose additional
+geometric or connectivity hypotheses.
+
+{\autoref{sec:delta} shows that the entire quantitative
+package is stable under nonnegative, domain-preserving perturbations
+of the standard form, with unchanged constants. This is a structural
+feature of the Green-kernel route: unlike the Kohler--Jobin route,
+it requires only a single domination, not the simultaneous optimality
+of one model for two variational problems. Two questions remain open
+in this direction: the exact envelopes when the coupling strengths
+are bounded below by a positive constant at every non-Dirichlet
+vertex (\autoref{rem:delta-obstruct}), and a quantitative
+classification of near-minimizers using the coupling defect of
+\autoref{prop:delta-defect} alongside the geometric one.}
+
+\begin{thebibliography}{9}
+\bibitem{BDV}
+L.~Brasco, G.~De Philippis, and B.~Velichkov,
+\emph{Faber--Krahn inequalities in sharp quantitative form},
+Duke Mathematical Journal \textbf{164} (2015), no.~9,
+1777--1831.
+\bibitem{Connectivity}
+G.~Berkolaiko, J.~B.~Kennedy, P.~Kurasov, and D.~Mugnolo,
+\emph{Edge connectivity and the spectral gap of combinatorial
+and quantum graphs},
+Journal of Physics A: Mathematical and Theoretical
+\textbf{50} (2017), 365201.
+\bibitem{Surgery}
+G.~Berkolaiko, J.~B.~Kennedy, P.~Kurasov, and D.~Mugnolo,
+\emph{Surgery principles for the spectral analysis of
+quantum graphs},
+Transactions of the American Mathematical Society
+\textbf{372} (2019), 5153--5197.
+\bibitem{DKMPT}
+M.~D\"ufel, J.~B.~Kennedy, D.~Mugnolo, M.~Pl\"umer, and M.~T\"aufer,
+\emph{On the spectrum of infinite quantum graphs},
+Analysis and Mathematical Physics \textbf{15} (2025),
+article 134.
+\url{https://doi.org/10.1007/s13324-025-01131-0}
+\bibitem{KKT}
+ {G.~Karreskog, P.~Kurasov, and I.~Trygg Kupersmidt,
+\emph{Schr\"odinger operators on graphs: symmetrization and
+Eulerian cycles},
+Proceedings of the American Mathematical Society
+\textbf{144} (2016), 1197--1207.
+%\url{https://doi.org/10.1090/proc12784}
+}
+\bibitem{Mug19}
+D.~Mugnolo.
+\newblock What is actually a metric graph?
+\newblock arXiv:1912.07549, 2019.
+
+\bibitem{MugnoloExpanders}
+D.~Mugnolo,
+\emph{The role of expanders in the spectral geometry of
+metric graphs},
+arXiv:2607.14312, 2026.
+\url{https://arxiv.org/abs/2607.14312}
+\bibitem{MP}
+D.~Mugnolo and M.~Pl\"umer,
+\emph{On torsional rigidity and ground-state energy of
+compact quantum graphs},
+Calculus of Variations and Partial Differential Equations
+\textbf{62} (2023), article 27.
+%\url{https://doi.org/10.1007/s00526-022-02363-9}
+\bibitem{Nicaise}
+S.~Nicaise,
+\emph{Spectre des r\'eseaux topologiques finis},
+Bulletin des Sciences Math\'ematiques, S\'erie II,
+\textbf{111} (1987), 401--413.
+\bibitem{OT}
+ {S.~\"Ozcan and M.~T\"aufer,
+\emph{Torsional rigidity on metric graphs with delta-vertex
+conditions},
+Journal of Mathematical Physics \textbf{67} (2026), 061508.
+%\url{https://doi.org/10.1063/5.0301900}
+}
+\bibitem{Ozcan26}
+ {S.~\"Ozcan,
+\emph{Sharp bounds on torsional rigidity of metric graphs with
+signed delta-vertex strengths},
+arXiv:2610.38330, 2026.
+\url{https://arxiv.org/abs/2610.38330}}
+\end{thebibliography}
+\end{document}
