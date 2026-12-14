@@ -178,7 +178,7 @@ citecolor=olive, urlcolor=purple]{hyperref}
 \orcidlink{0000-0001-9405-0874}}
 \address{Lehrstuhl Analysis, Fakult\"at Mathematik und Informatik, Fern\-Universit\"at in Hagen, D-58084 Hagen, Germany}
 \email{delio.mugnolo@fernuni-hagen.de}
-\date{Revised manuscript --- Version 14 -- \today}
+\date{Version of \today}
 
 \begin{document}
 \maketitle
@@ -225,12 +225,7 @@ length--inradius comparison.
 The Faber--Krahn inequality on finite metric graphs asserts
 that an interval with mixed Dirichlet--Neumann conditions
 minimizes the first eigenvalue among connected graphs of
-prescribed length with a nonempty Dirichlet set; see
-Nicaise~\cite{Nicaise}.
-For a graph of length $L$,
-\begin{equation}\label{eq:classical-FK}
-\lambda_1(\Graph;\mVD)\ge\frac{\pi^2}{4L^2}.
-\end{equation}
+prescribed length with a nonempty Dirichlet set,
 Quantitative refinements ask how the spectral deficit
 controls departure from the optimizing interval.
 For Euclidean domains, Brasco, De Philippis, and
@@ -254,7 +249,13 @@ After identifying the Dirichlet set, this quantity is
 comparable to a pointed Gromov--Hausdorff distance from
 the interval of equal length.
 Our principal comparison identifies the exact infimum of
-$\lambda_1$ at prescribed length and inradius.
+$\lambda_1$ at prescribed length and inradius: namely,
+we prove in \autoref{thm:cubic} that
+\begin{equation}\label{eq:nicai-intro-1}
+\lambda_1(\Graph;\mVD)\ge \frac{\pi^2}{4|\Graph|^2}
++C_*\frac{\Big(\Inr(\Graph;\mVD)-|\Graph|\Big)^3}{|\Graph|^5}.
+\end{equation}
+
 The comparison object is a weighted interval with a
 terminal mass.
 Its inverse has kernel $\min\{s,t\}$, which dominates
@@ -270,8 +271,16 @@ rather than solely by the small-asymmetry expansion.
 Concentrating binary-tree cores show that the sharp
 bounds persist among singly rooted subcubic trees.
 This complements the asymptotic sharpness of the
-P\'olya--Szeg\H{o} inequality over unilateral graphs obtained by two different LPS expanders construction in
-\cite[Theorem~4.6 and Corollary~5.6]{MugnoloExpanders}.
+P\'olya--Szeg\H{o} inequality over unilateral graphs obtained by a
+two-parameter LPS construction in
+\cite[Theorem~4.6]{MugnoloExpanders}.
+
+Using \eqref{eq:nicai-intro-1}, we can also prove
+in \autoref{cor:spectral-gap} the estimate
+\begin{equation}\label{eq:nicai-intro-2}
+\lambda_2(\Graph)\ge \frac{\pi^2}{|\Graph|^2}+ 4C_* \frac{\Big(\Diam(\Graph)-|\Graph|\Big)^3}{|\Graph|^5}.
+\end{equation}
+Both \eqref{eq:nicai-intro-1} and \eqref{eq:nicai-intro-2} represent perturbative, sharper forms of the key isoperimetric inequalities that were first proved in \cite[Théorème 3.1]{Nicaise}.
 
 {Beyond standard conditions, the natural class is that of
 $\delta$-couplings: continuity at every vertex, together with
@@ -302,7 +311,7 @@ in~\cite{OT}. Here it is simply not needed.}
 
 For graphs that become bridgeless after identifying the
 Dirichlet set, the classical length bounds improve by
-a factor four; see \cite{BanLev17,Connectivity,MP}.
+a factor four; see \cite{Connectivity,MP}.
 We show that the analogous factor-four modification of
 the length--inradius model is false.
 The obstruction is an effective-resistance increase
@@ -334,7 +343,7 @@ We work with real functions; the complex formulation is
 equivalent.
 The form
 $$
-\mathcal E_{\Graph}(u,v)=\int_{\Graph}u'v'\dd s,
+\mathcal E_{\Graph}(u,v)=\int_{\Graph}u'v'\,ds,
 \qquad u,v\in H^1_0(\Graph;\mVD),
 $$
 defines the positive Dirichlet--Kirchhoff Laplacian
@@ -349,7 +358,7 @@ The torsion function and torsional rigidity are
 $$
 w_{\Graph;\mVD}=\Delta_{\Graph;\mVD}^{-1}{\mathbf{1}},
 \qquad
-T(\Graph;\mVD)=\int_{\Graph}w_{\Graph;\mVD}\dd s.
+T(\Graph;\mVD)=\int_{\Graph}w_{\Graph;\mVD}\,ds.
 $$
 Thus
 \begin{equation}\label{eq:torsion-var}
@@ -357,9 +366,9 @@ Thus
 T(\Graph;\mVD)
 &=\langle{\mathbf{1}},\Delta_{\Graph;\mVD}^{-1}{\mathbf{1}}\rangle\\
 &=\max_{u\in H^1_0(\Graph;\mVD)}
-\left(2\int_{\Graph}u\dd s-\mathcal E_{\Graph}(u,u)\right)\\
+\left(2\int_{\Graph}u\,ds-\mathcal E_{\Graph}(u,u)\right)\\
 &=\max_{u\in H^1_0(\Graph;\mVD)\setminus\{0\}}
-\frac{\left(\int_{\Graph}u\dd s\right)^2}
+\frac{\left(\int_{\Graph}u\,ds\right)^2}
 {\mathcal E_{\Graph}(u,u)}.
 \end{split}
 \end{equation}
@@ -423,8 +432,8 @@ on $[0,\rho]$, and define
 \begin{equation}\label{eq:Lambda}
 \Lambda(L,\rho)=
 \min_{\substack{u\in H^1(0,\rho)\setminus\{0\}\\u(0)=0}}
-\frac{\displaystyle\int_0^\rho|u'|^2\dd x}
-{\displaystyle\int_0^\rho u^2\dd x+Mu(\rho)^2}.
+\frac{\displaystyle\int_0^\rho|u'|^2\,dx}
+{\displaystyle\int_0^\rho u^2\,dx+Mu(\rho)^2}.
 \end{equation}
 \end{defi}
 For $M>0$, the ambient Hilbert space is
@@ -460,13 +469,13 @@ The root in \eqref{eq:model-root} is unique.
 \begin{proof}
 For $f\in L^2(\mu_{L,\rho})$, define
 $$
-u(s)=\int_{[0,\rho]}\min\{s,t\}f(t)\dd \mu_{L,\rho}(t).
+u(s)=\int_{[0,\rho]}\min\{s,t\}f(t)\,d\mu_{L,\rho}(t).
 $$
 Then
 $$
-\int_0^\rho u'v'\dd x
+\int_0^\rho u'v'\,dx
 =
-\int_{[0,\rho]}fv\dd \mu_{L,\rho}
+\int_{[0,\rho]}fv\,d\mu_{L,\rho}
 $$
 for every admissible $v$.
 The eigenvalue equation is
@@ -480,7 +489,7 @@ Its first root is unique by monotonicity.
 {By the min--max principle, the minimum in \eqref{eq:Lambda} is the lowest eigenvalue of the operator $A_\mu$ associated with the form. Since $A_\mu$ is self-adjoint, positive and has compact resolvent, and since $A_\mu^{-1}$ is the integral operator with kernel $K_\mu$, we also have
 \[
 \|A_\mu^{-1}\|_{L^2(\mu_{L,\rho})\to L^2(\mu_{L,\rho})}=\Lambda(L,\rho)^{-1}.
-\]\qedhere
+\]
 }\end{proof}
 
 \begin{lemma}\label{lem:model-torsion}
@@ -498,7 +507,7 @@ $w_\mu$.
 A further integration against $\mu_{L,\rho}$ gives
 $$
 T_\mu=
-\int_0^\rho\left(Ls-\frac{s^2}{2}\right)\dd s
+\int_0^\rho\left(Ls-\frac{s^2}{2}\right)\,ds
 +
 M\left(L\rho-\frac{\rho^2}{2}\right),
 $$
@@ -514,16 +523,16 @@ $$
 \begin{proof}
 If $u(0)=0$, then
 $$
-|u(x)|^2\le x\int_0^\rho|u'|^2\dd t.
+|u(x)|^2\le x\int_0^\rho|u'|^2\,dt.
 $$
 Consequently,
 $$
-\int_0^\rho u^2\dd x+(L-\rho)u(\rho)^2
+\int_0^\rho u^2\,dx+(L-\rho)u(\rho)^2
 \le
 \left(\frac{\rho^2}{2}+(L-\rho)\rho\right)
-\int_0^\rho|u'|^2\dd t
+\int_0^\rho|u'|^2\,dt
 \le
-L\rho\int_0^\rho|u'|^2\dd t.
+L\rho\int_0^\rho|u'|^2\,dt.
 $$
 \end{proof}
 
@@ -638,15 +647,15 @@ $$
 |R_\Gamma f|\le S|f|,
 $$
 hence
-\begin{equation*}
+\begin{equation}\label{eq:green-funct-estim}
 \lambda_1(\Gamma;\{\mo\})^{-1}
 =\|R_\Gamma\|\le\|S\|=\Lambda(L,\rho)^{-1}.
-\end{equation*}
+\end{equation}
 Integrating the kernel inequality against
 ${\mathbf{1}}\otimes{\mathbf{1}}$ proves the torsion comparison.{
 Indeed, the left-hand side then equals $T(\Gamma;\{\mo\})$, while, by the pushforward identity in \autoref{lem:domination} and by \autoref{lem:model-torsion},
 \[
-\iint_{\Gamma\times\Gamma}K_\eta(x,y)\dd x\dd y=\iint K_\mu\dd \mu_{L,\rho}\dd \mu_{L,\rho}=T_\mu(L,\rho).
+\iint_{\Gamma\times\Gamma}K_\eta(x,y)\,dx\,dy=\iint K_\mu\,d\mu_{L,\rho}\,d\mu_{L,\rho}=T_\mu(L,\rho).
 \]}
 Suppose $\rho<L$.
 There is a positive-length segment outside $P$ whose
@@ -698,7 +707,7 @@ Then $\alpha_2<\alpha$, and
 \frac1{\Lambda(L,\rho)}-\frac1{\lambda_1(\Gamma;\{\mo\})}
 ={}&\alpha-\langle f,Sf\rangle\\
 &+\iint_{\Gamma\times\Gamma}
-(K_\eta-K_\Gamma)(x,y)f(x)f(y)\dd x\dd y.
+(K_\eta-K_\Gamma)(x,y)f(x)f(y)\,dx\,dy.
 \end{split}
 \end{equation*}
 Both terms are nonnegative, and
@@ -937,8 +946,8 @@ The torsion derivative on the stem is $L-x$.
 On each bristle it is the distance to the Neumann tip.
 Thus
 $$
-T=\int_0^a(L-x)^2\dd x
-+n\int_0^b(b-y)^2\dd y,
+T=\int_0^a(L-x)^2\,dx
++n\int_0^b(b-y)^2\,dy,
 $$
 giving the formula.
 The positive ground state is invariant under permutation
@@ -1104,6 +1113,44 @@ Uniqueness of the minimizer and a certified numerical
 evaluation are not asserted here.
 \end{rem}
 
+{
+\subsection{Application: the spectral gap without Dirichlet conditions}
+Let $\lambda_2(\Graph)$ be the lowest positive eigenvalue of the Laplacian with Kirchhoff conditions at all vertices of a connected, compact metric graph $\Graph$ of length $L:=|\Graph|$ and diameter $D:=\Diam(\Graph)$. The first bound below is due to Kennedy \cite[Theorem~1.1]{Kennedy}. Applying \autoref{thm:main} on two nodal domains yields a short alternative proof, and \autoref{thm:cubic} then yields a quantitative version of Nicaise's inequality $\lambda_2(\Graph)\ge\pi^2/L^2$, cf. \cite[Théorème 3.1]{Nicaise}.
+
+\begin{cor}\label{cor:spectral-gap}
+One has
+\[
+\lambda_2(\Graph)\ge\Lambda\Big(\frac L2,\frac D2\Big)=4\Lambda(L,D),
+\]
+with strict inequality if $D<L$. Consequently,
+\[
+L^2\lambda_2(\Graph)-\pi^2\ge 4C_*\Big(1-\frac DL\Big)^3.
+\]
+\end{cor}
+
+\begin{proof}
+Let $k^2=\lambda_2(\Graph)$ with eigenfunction $\psi$, and let $\Graph_+,\Graph_-$ be the closures of a connected component of $\{\psi>0\}$ and of $\{\psi<0\}$, with Dirichlet conditions on their boundaries, lengths $L_\pm$ and inradii $\rho_\pm$. Using $\psi|_{\Graph_\pm}$ as a test function gives $\lambda_1(\Graph_\pm)\le k^2$. Moreover, $L_++L_-\le L$. Every path from $\Graph_+$ to $\Graph_-$ meets the zero set of $\psi$, whence $\rho_++\rho_-\le D$.
+
+Set $h(\theta)=\theta+\cot\theta$ and $\theta_\pm=\min\{k\rho_\pm,\pi/2\}$. We claim that $kL_\pm\ge h(\theta_\pm)$. By \autoref{thm:main}, $k^2\ge\Lambda(L_\pm,\rho_\pm)$. If $k\rho_\pm\le\pi/2$, then the claim follows from \eqref{eq:model-root}, because $\kappa\mapsto\cot(\kappa\rho_\pm)-\kappa(L_\pm-\rho_\pm)$ is decreasing. If $k\rho_\pm>\pi/2$, then the claim reads $kL_\pm\ge\pi/2$, which holds since $\Lambda(L_\pm,\rho_\pm)\ge\pi^2/(4L_\pm^2)$.
+
+The function $h$ is convex and nonincreasing on $(0,\pi/2]$, and $\theta_++\theta_-\le\min\{kD,\pi\}$. Therefore
+\[
+kL\ge h(\theta_+)+h(\theta_-)\ge 2h\Big(\frac{\theta_++\theta_-}{2}\Big)\ge 2h\Big(\min\Big\{\frac{kD}{2},\frac\pi2\Big\}\Big).
+\]
+If $kD<\pi$, this reads $\cot(kD/2)\le k(L-D)/2$, that is, $k^2\ge\Lambda(L/2,D/2)$. If $kD\ge\pi$, the same conclusion holds because $\Lambda(L/2,D/2)\le\pi^2/D^2$. The identity $\Lambda(L/2,D/2)=4\Lambda(L,D)$ follows by scaling.
+
+\emph{Strictness.} Let $D<L$ and assume $k^2=\Lambda(L/2,D/2)$. Then $kD<\pi$ and all inequalities in the last display are equalities, as is $L_++L_-\le L$. Since $h$ is strictly convex and strictly decreasing on $(0,\pi/2)$, we get $\theta_\pm=kD/2<\pi/2$, hence $\rho_\pm=D/2$ and $k^2=\Lambda(L_\pm,\rho_\pm)$. Since $k\rho_\pm<\pi/2$, this forces $\rho_\pm<L_\pm$, so that \autoref{thm:main} gives $\lambda_1(\Graph_\pm)>\Lambda(L_\pm,\rho_\pm)=k^2$, a contradiction.
+
+Finally, the quantitative estimate follows from $L^2\cdot4\Lambda(L,D)=4\Lambda(1,D/L)$ and \autoref{thm:cubic}.
+\end{proof}
+
+\begin{rem}
+The bound $\Lambda(L/2,D/2)$ is approached by symmetric star dumbbells \cite{Kennedy}. Choosing their diameter $D=L(1-a(b_*))$, with $b_*$ a minimizer of $\Phi$ (see \autoref{lem:scalar}), shows that the constant $4C_*$ is optimal; by \autoref{thm:cubic}, so is the exponent three.
+
+The same argument applies to any eigenfunction with eigenvalue $\mu$ and $m\ge2$ nodal domains: since $\rho_i+\rho_j\le D$ for $i\ne j$ and $\sum_i\rho_i\le L$, one obtains $\mu\ge\Lambda\big(L/m,\min\{D/2,L/m\}\big)$.
+\end{rem}
+}
+
 %=====================================================================
 
 \section{Nonnegative \texorpdfstring{$\delta$}{delta}-couplings}\label{sec:delta}
@@ -1119,7 +1166,7 @@ Let $\alpha=(\alpha_\mv)_{\mv\in\mV\setminus\mVD}$ be real numbers.
 On the \emph{unchanged} form domain $H^1_0(\Graph;\mVD)$ put
 \[
 \mathcal E_\alpha(u,v)
-=\int_{\Graph}u'v'\dd s
+=\int_{\Graph}u'v'\,ds
 +\sum_{\mv\in\mV\setminus\mVD}\alpha_\mv\,u(\mv)v(\mv),
 \]
 and let $\Delta^\alpha_{\Graph;\mVD}$ be the associated self-adjoint
@@ -1324,7 +1371,7 @@ concentrating vertex produces a genuinely new model.
 For $0<\rho\le L$ and $\alpha_0\ge0$ let $\Lambda_{\alpha_0}(L,\rho)$
 be the lowest eigenvalue of the form
 \[
-u\mapsto\int_0^\rho|u'|^2\dd x+\alpha_0|u(\rho)|^2,
+u\mapsto\int_0^\rho|u'|^2\,dx+\alpha_0|u(\rho)|^2,
 \qquad u\in H^1(0,\rho),\ u(0)=0,
 \]
 in $L^2([0,\rho],\mu_{L,\rho})$, and let $T_{\alpha_0}(L,\rho)$ be its
@@ -1341,7 +1388,7 @@ and the torsion function is $w(s)=C_{\alpha_0}s-\frac{s^2}{2}$ with
 \[
 C_{\alpha_0}=\frac{L+\alpha_0\rho^2/2}{1+\alpha_0\rho},
 \qquad
-T_{\alpha_0}(L,\rho)=\int_0^\rho w\dd s+(L-\rho)w(\rho).
+T_{\alpha_0}(L,\rho)=\int_0^\rho w\,ds+(L-\rho)w(\rho).
 \]
 Moreover $\Lambda_{\alpha_0}\ge\Lambda$ and
 $T_{\alpha_0}\le T_\mu$, with equality iff $\alpha_0=0$.
@@ -1708,8 +1755,8 @@ on each loop parametrized from $\mathsf{p}$.
 Hence
 $$
 T=
-2\int_0^a(L/2-x)^2\dd x
-+n\int_0^b(b/2-y)^2\dd y,
+2\int_0^a(L/2-x)^2\,dx
++n\int_0^b(b/2-y)^2\,dy,
 $$
 which gives the formula.
 The positive ground state is proportional to
@@ -1754,15 +1801,12 @@ Strict monotonicity and \autoref{lem:flower} identify
 the convergent first roots.
 \end{proof}
 
-The next was obtained in \cite{MugnoloExpanders}, with a different proof based on expanders.
-
 \begin{cor}\label{cor:PS-bridgeless}
 Among graphs bridgeless after Dirichlet identification,
 $$
 \sup\frac{\lambda_1(\Graph;\mVD)T(\Graph;\mVD)}{|\Graph|}=1.
 $$
 \end{cor}
-
 \begin{proof}
 Use P\'olya--Szeg\H{o} for the upper bound.
 For fixed $L,\rho$, \autoref{prop:flower-limit}
@@ -1776,18 +1820,6 @@ as $\rho\downarrow0${, as shown in the proof of \autoref{cor:PS}}.
 \end{proof}
 
 \subsection{Failure of the factor-four length--inradius comparison}
-
-On bridgeless graphs, the classical bounds $\lambda_1\ge \pi^2/L^2$
-and $T\le L^3/12$ improve the general ones by a factor of four, and
-$\Lambda_2(L,\rho)$ and $T_2(L,\rho)$ reduce to them at $\rho=L/2$.
-Since these two quantities are also approached by flower graphs
-(\autoref{prop:flower-limit}), one may expect that
-$\lambda_1\ge\Lambda_2(L,\rho)$ and $T\le T_2(L,\rho)$, in analogy
-with \autoref{thm:main}; the following theorem shows that both
-inequalities fail, because asymmetric cycles can create more effective
-resistance than the symmetric two-path model allows
-(see \autoref{rem:resistance}).
-
 \begin{theo}[Bridgeless counterexample]
 \label{thm:counterexample}
 There exists a finite connected bridgeless metric graph
@@ -1841,9 +1873,9 @@ Its energy is
 The loops have total length $100$.
 Hence
 $$
-\int_{\Graph}h^2\dd s\ge100,
+\int_{\Graph}h^2\,ds\ge100,
 \qquad
-\int_{\Graph}h\dd s\ge100.
+\int_{\Graph}h\,ds\ge100.
 $$
 The Rayleigh principle{ \eqref{eq:Rayleigh}} gives
 $$
@@ -1974,8 +2006,6 @@ L.~Brasco, G.~De Philippis, and B.~Velichkov,
 \emph{Faber--Krahn inequalities in sharp quantitative form},
 Duke Mathematical Journal \textbf{164} (2015), no.~9,
 1777--1831.
-
-
 \bibitem{Connectivity}
 G.~Berkolaiko, J.~B.~Kennedy, P.~Kurasov, and D.~Mugnolo,
 \emph{Edge connectivity and the spectral gap of combinatorial
@@ -1988,18 +2018,17 @@ G.~Berkolaiko, J.~B.~Kennedy, P.~Kurasov, and D.~Mugnolo,
 quantum graphs},
 Transactions of the American Mathematical Society
 \textbf{372} (2019), 5153--5197.
-
-\bibitem{BanLev17}
-R.~Band and G.~L\'evy.
-\newblock Quantum graphs which optimize the spectral gap.
-\newblock {\em Ann.\ Henri Poincar\'e}, 18:3269--3323, 2017.
-
 \bibitem{DKMPT}
 M.~D\"ufel, J.~B.~Kennedy, D.~Mugnolo, M.~Pl\"umer, and M.~T\"aufer,
 \emph{On the spectrum of infinite quantum graphs},
 Analysis and Mathematical Physics \textbf{15} (2025),
 article 134.
-%\url{https://doi.org/10.1007/s13324-025-01131-0}
+\url{https://doi.org/10.1007/s13324-025-01131-0}
+{\bibitem{Kennedy}
+J.~B. Kennedy,
+\emph{A family of diameter-based eigenvalue bounds for quantum graphs},
+arXiv:1807.08185; doi:10.1007/978-3-030-44097-8\_11.}
+
 \bibitem{KKT}
  {G.~Karreskog, P.~Kurasov, and I.~Trygg Kupersmidt,
 \emph{Schr\"odinger operators on graphs: symmetrization and
@@ -2018,7 +2047,7 @@ D.~Mugnolo,
 \emph{The role of expanders in the spectral geometry of
 metric graphs},
 arXiv:2607.14312, 2026.
-%\url{https://arxiv.org/abs/2607.14312}
+\url{https://arxiv.org/abs/2607.14312}
 \bibitem{MP}
 D.~Mugnolo and M.~Pl\"umer,
 \emph{On torsional rigidity and ground-state energy of
@@ -2043,7 +2072,6 @@ Journal of Mathematical Physics \textbf{67} (2026), 061508.
 \emph{Sharp bounds on torsional rigidity of metric graphs with
 signed delta-vertex strengths},
 arXiv:2610.38330, 2026.
-%\url{https://arxiv.org/abs/2610.38330}
-}
+\url{https://arxiv.org/abs/2610.38330}}
 \end{thebibliography}
 \end{document}
